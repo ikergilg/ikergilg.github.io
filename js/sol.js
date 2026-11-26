@@ -221,7 +221,7 @@
     antes = ahora;
 
     if (intro) {                                                       // amanecer al cargar
-      var t = limita((ahora - intro.t0) / intro.dur, 0, 1), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      var t = limita((ahora - intro.t0) / intro.dur, 0, 1), e = 1 - Math.pow(1 - t, 3);   // rápido al principio: el sol asoma enseguida
       horaActual = intro.desde + (HORA_INICIO - intro.desde) * e;
       if (t >= 1 || window.scrollY > 8) intro = null;
     } else {                                                           // la hora persigue al scroll con algo de inercia
@@ -248,20 +248,21 @@
     requestAnimationFrame(cuadro);
   }
 
-  /* Entrada de la portada: cada bloque sube y aparece con un pequeño retraso. */
+  /* Entrada de la portada: los bloques aparecen nada más cargar, uno detrás de otro.
+     Sin espera previa: la página no puede parecer vacía. */
   function entrada() {
     var els = todos('.entra'), t0 = performance.now(), k;
     if (!els.length) return;
     for (k = 0; k < els.length; k++) els[k].style.opacity = 0;
     function fin() { for (var n = 0; n < els.length; n++) { els[n].style.opacity = ''; els[n].style.translate = ''; } }
-    var seguro = setTimeout(fin, 6000);                               // por si la pestaña no pinta
+    var seguro = setTimeout(fin, 1800);                               // por si la pestaña no pinta
     (function paso(ahora) {
       var vivo = false;
       for (var n = 0; n < els.length; n++) {
-        var retraso = 1500 + (parseFloat(els[n].style.getPropertyValue('--i')) || 0) * 130;
-        var t = limita((ahora - t0 - retraso) / 1200, 0, 1), e = 1 - Math.pow(1 - t, 4);
+        var retraso = (parseFloat(els[n].style.getPropertyValue('--i')) || 0) * 70;
+        var t = limita((ahora - t0 - retraso) / 650, 0, 1), e = 1 - Math.pow(1 - t, 3);
         els[n].style.opacity = e.toFixed(3);
-        els[n].style.translate = '0 ' + (24 * (1 - e)).toFixed(1) + 'px';
+        els[n].style.translate = '0 ' + (14 * (1 - e)).toFixed(1) + 'px';
         if (t < 1) vivo = true;
       }
       if (vivo) requestAnimationFrame(paso); else { clearTimeout(seguro); fin(); }
@@ -285,7 +286,7 @@
     window.addEventListener('resize', function () { mide(); fija(HORA_FIJA); });
   } else {
     if (window.scrollY < 8) {
-      intro = { t0: performance.now(), desde: ORTO - 1.2, dur: 4600 };  // empieza de noche, con estrellas
+      intro = { t0: performance.now(), desde: ORTO - 0.7, dur: 3000 };  // empieza justo antes de amanecer
       horaActual = intro.desde;
       entrada();
     } else {
