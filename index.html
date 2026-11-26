@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iker Gil García · Ingeniero de la Energía</title>
+<meta name="description" content="Ingeniero de la Energía (UPC). Fotovoltaica, almacenamiento, datos de energía y herramientas propias en Python y SQL.">
+<meta name="theme-color" content="#04060d">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sitio.css">
+<script>
+/* Idioma y movimiento antes de pintar, para que no parpadee. */
+(function(){var l;try{l=localStorage.getItem('idioma')}catch(e){}
+if(l!=='es'&&l!=='en'){var n=(navigator.language||'es').slice(0,2).toLowerCase();l=(n==='es'||n==='ca'||n==='gl'||n==='eu')?'es':'en'}
+document.documentElement.lang=l;
+var m;try{m=localStorage.getItem('movimiento')}catch(e){}
+if(m?m==='si':!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mueve')})();
+</script>
+</head>
+<body>
+
+<div class="cielo" aria-hidden="true"><div class="capa crep"></div><div class="capa dorada"></div><div class="capa dia"></div></div>
+<div class="astros" aria-hidden="true">
+  <div class="halo calido"></div>
+  <div class="halo blanco"></div>
+  <div class="sol"><i class="corona"></i><i class="disco"></i></div>
+</div>
+<!-- El sol, las estrellas y la curva de datos: miles de puntos de luz (js/luz.js). -->
+<canvas id="luz" aria-hidden="true"></canvas>
+
+<a class="salto" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="cab"><div class="cab-w">
+    <a class="yo" href="./">Iker Gil García</a>
+    <div class="pildora">
+    <nav aria-label="Principal">
+      <a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+      <a href="#trayectoria"><span lang="es">Trayectoria</span><span lang="en">Experience</span></a>
+      <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="idi" role="group" aria-label="Idioma / Language">
+      <button type="button" data-idioma="es">ES</button>
+      <button type="button" data-idioma="en">EN</button>
+    </div>
+    </div>
+</div></header>
+
+<div class="w">
+  <main id="contenido">
+    <!-- La jornada: mientras se recorre, la escena queda fija y pasa el día entero. -->
+    <section class="jornada">
+      <div class="escena">
+        <div class="portada">
+          <figure class="foto caja entra" style="--i:0" data-alto="34">
+            <div class="marco">
+              <img src="material/retrato-iker.jpg" width="800" height="1000" alt="Retrato de Iker Gil García">
+              <div class="luz"></div>
+              <div class="tinte"></div>
+            </div>
+          </figure>
+          <div class="texto">
+            <p class="rol entra" style="--i:1">Iker Gil García</p>
+            <h1 class="titular entra" style="--i:2" data-alto="5"><span lang="es">Ingeniero de<br> la Energía.</span><span lang="en">Energy<br> Engineer.</span></h1>
+            <p class="sub entra" style="--i:3"><span lang="es">Fotovoltaica, almacenamiento y datos de consumo. Herramientas propias en Python y SQL.</span><span lang="en">Solar, storage and consumption data. In-house tools in Python and SQL.</span></p>
+            <div class="acc entra" style="--i:4">
+              <a class="bt p" data-alto="7" lang="es" href="material/CV-Iker-Gil-ES.pdf" target="_blank" rel="noopener">CV</a>
+              <a class="bt p" data-alto="7" lang="en" href="material/CV-Iker-Gil-EN.pdf" target="_blank" rel="noopener">CV</a>
+              <a class="bt" data-alto="7" href="https://www.linkedin.com/in/iker-gil-garcia/" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="bt" data-alto="7" href="https://github.com/ikergilg" target="_blank" rel="noopener">GitHub</a>
+              <a class="bt" data-alto="7" href="mailto:ikergilgarcia11@gmail.com"><span lang="es">Correo</span><span lang="en">Email</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dl class="ficha ap">
+      <div><dt><span lang="es">Ubicación</span><span lang="en">Location</span></dt><dd>Barcelona</dd></div>
+      <div><dt><span lang="es">Formación</span><span lang="en">Education</span></dt><dd><span lang="es">Grado en Ingeniería de la Energía, UPC</span><span lang="en">BSc in Energy Engineering, UPC</span></dd></div>
+      <div><dt><span lang="es">Áreas</span><span lang="en">Areas</span></dt><dd><span lang="es">Solutions Engineering, datos de energía, mercados eléctricos</span><span lang="en">Solutions Engineering, energy data, power markets</span></dd></div>
+      <div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Castellano y catalán nativos, inglés C1</span><span lang="en">Spanish and Catalan native, English C1</span></dd></div>
+    </dl>
+
+    <section class="proyectos" id="proyectos">
+      <h2 class="h2 ap"><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
+      <div class="fila">
+        <article class="obj ap">
+          <span class="tile caja" data-alto="18"><img src="material/platan/logo-platan.svg" width="96" height="96" alt="Logo de Platan"></span>
+          <h3><a href="proyectos/platan.html">Platan</a></h3>
+          <p><span lang="es">Finanzas personales. Abierta al público.</span><span lang="en">Personal finance. Open to the public.</span></p>
+          <p class="est"><span lang="es">Estado: en uso</span><span lang="en">Status: in use</span></p>
+          <p class="ver" aria-hidden="true"><span lang="es">Ver proyecto</span><span lang="en">View project</span> →</p>
+        </article>
+        <article class="obj ap">
+          <span class="tile caja" data-alto="18"><img src="material/plus1/logo-plus1.png" width="96" height="96" alt="Logo de +1"></span>
+          <h3><a href="proyectos/mas1.html">+1</a></h3>
+          <p><span lang="es">Inventario: stock, compras y margen por unidad.</span><span lang="en">Inventory: stock, purchasing and margin per unit.</span></p>
+          <p class="est"><span lang="es">Estado: en uso</span><span lang="en">Status: in use</span></p>
+          <p class="ver" aria-hidden="true"><span lang="es">Ver proyecto</span><span lang="en">View project</span> →</p>
+        </article>
+        <article class="obj pt ap">
+          <span class="tile caja" data-alto="18"><img src="assets/logos/optimizador.svg" width="96" height="96" alt="Logo de Optimizador 3.0TD"></span>
+          <h3><span lang="es">Optimizador 3.0TD</span><span lang="en">3.0TD Optimizer</span></h3>
+          <p><span lang="es">Potencia contratada óptima a partir de la factura.</span><span lang="en">Optimal contracted power from the bill.</span></p>
+          <p class="est"><span lang="es">Estado: prototipo</span><span lang="en">Status: prototype</span></p>
+        </article>
+        <article class="obj pt ap">
+          <span class="tile caja" data-alto="18"><img src="assets/logos/licitaciones.svg" width="96" height="96" alt="Logo de Licitaciones"></span>
+          <h3><span lang="es">Licitaciones</span><span lang="en">Tenders</span></h3>
+          <p><span lang="es">Pliegos públicos de energía convertidos en base de datos.</span><span lang="en">Public energy tenders turned into a database.</span></p>
+          <p class="est"><span lang="es">Estado: prototipo</span><span lang="en">Status: prototype</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="tray" id="trayectoria">
+      <h2 class="h2 ap"><span lang="es">Trayectoria</span><span lang="en">Experience</span></h2>
+      <ol class="hitos">
+        <li class="hito ap">
+          <p class="cuando"><span lang="es">ago 2026 - actualidad</span><span lang="en">Aug 2026 - present</span></p>
+          <div>
+            <h3>Project Manager</h3>
+            <p class="donde">1KOMMA5</p>
+            <p class="que"><span lang="es">Proyectos de autoconsumo fotovoltaico residencial. Interlocución técnica con cliente. Coordinación de equipos de instalación.</span><span lang="en">Residential solar self-consumption projects. Technical point of contact for clients. Coordination of installation crews.</span></p>
+          </div>
+        </li>
+        <li class="hito ap">
+          <p class="cuando"><span lang="es">jun 2025 - jul 2026</span><span lang="en">Jun 2025 - Jul 2026</span></p>
+          <div>
+            <h3><span lang="es">Ingeniero de la Energía</span><span lang="en">Energy Engineer</span></h3>
+            <p class="donde">ESITEC</p>
+            <p class="que"><span lang="es">Auditorías energéticas. Estudios de viabilidad con datos de consumo y PVSyst. Fotovoltaica en edificios públicos. Baterías para cinco instalaciones municipales.</span><span lang="en">Energy audits. Feasibility studies with consumption data and PVSyst. Solar for public buildings. Battery storage for five municipal installations.</span></p>
+          </div>
+        </li>
+        <li class="hito ap">
+          <p class="cuando"><span lang="es">2022 - actualidad</span><span lang="en">2022 - present</span></p>
+          <div>
+            <h3><span lang="es">Profesor de matemáticas y física</span><span lang="en">Maths and physics tutor</span></h3>
+            <p class="donde">Online</p>
+            <p class="que"><span lang="es">Más de 1.000 horas de clase.</span><span lang="en">Over 1,000 hours taught.</span></p>
+          </div>
+        </li>
+        <li class="hito ap">
+          <p class="cuando">2021 - 2024</p>
+          <div>
+            <h3><span lang="es">Venta en tienda</span><span lang="en">Retail sales</span></h3>
+            <p class="donde">Zara, Pull&amp;Bear, Samsonite, Mango Teen</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="saber" id="formacion">
+      <div class="col">
+        <h2 class="h2 ap"><span lang="es">Formación</span><span lang="en">Education</span></h2>
+        <dl class="lista">
+          <div class="ap"><dt><span lang="es">Grado en Ingeniería de la Energía</span><span lang="en">BSc in Energy Engineering</span></dt><dd><span lang="es">UPC, 2026. Trabajo final sobre una planta fotovoltaica de autoconsumo. Nota: 9.</span><span lang="en">UPC, 2026. Final thesis on a solar self-consumption plant. Grade: 9/10.</span></dd></div>
+          <div class="ap"><dt>Cambridge C1 Advanced</dt><dd>196/210</dd></div>
+          <div class="ap"><dt>SQL</dt><dd>BigDataStack</dd></div>
+          <div class="ap"><dt>Project Management Fundamentals</dt><dd>IBM</dd></div>
+        </dl>
+      </div>
+      <div class="col">
+        <h2 class="h2 ap"><span lang="es">Herramientas</span><span lang="en">Tools</span></h2>
+        <dl class="lista grande">
+          <div class="ap"><dt><span lang="es">Energía</span><span lang="en">Energy</span></dt><dd><span lang="es">PVSyst, AutoCAD, TCQ, tarifas 3.0TD y normativa CNMC</span><span lang="en">PVSyst, AutoCAD, TCQ, Spanish 3.0TD tariffs and CNMC regulation</span></dd></div>
+          <div class="ap"><dt><span lang="es">Datos</span><span lang="en">Data</span></dt><dd><span lang="es">Excel avanzado, Python (Pandas, NumPy), SQL, Power BI</span><span lang="en">Advanced Excel, Python (Pandas, NumPy), SQL, Power BI</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="contacto" id="contacto">
+      <h2 class="h2 ap"><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
+      <a class="correo ap" href="mailto:ikergilgarcia11@gmail.com">ikergilgarcia11@gmail.com</a>
+      <div class="acc">
+        <a class="bt" href="https://www.linkedin.com/in/iker-gil-garcia/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="bt" href="https://github.com/ikergilg" target="_blank" rel="noopener">GitHub</a>
+        <a class="bt" lang="es" href="material/CV-Iker-Gil-ES.pdf" target="_blank" rel="noopener">CV</a>
+        <a class="bt" lang="en" href="material/CV-Iker-Gil-EN.pdf" target="_blank" rel="noopener">CV</a>
+      </div>
+    </section>
+  </main>
+  <footer class="pie"><span>© 2026 Iker Gil García</span><span>Barcelona</span></footer>
+</div>
+
+<div class="suelo" aria-hidden="true"></div>
+<canvas id="luz2" aria-hidden="true"></canvas>
+<aside class="registro" aria-label="Registro solar">
+  <div class="reg-t">
+    <b><span lang="es">Irradiancia con cielo despejado</span><span lang="en">Clear-sky irradiance</span></b>
+    <span lang="es">Barcelona, 41,39° N, 21 de junio. Calculada, una muestra cada 15 min.</span>
+    <span lang="en">Barcelona, 41.39° N, 21 June. Computed, one sample every 15 min.</span>
+  </div>
+  <button type="button" class="mov" id="mov"><span class="t-no"><span lang="es">Activar movimiento</span><span lang="en">Turn motion on</span></span><span class="t-si"><span lang="es">Quitar movimiento</span><span lang="en">Turn motion off</span></span></button>
+  <div class="reg-g" aria-hidden="true">
+    <div class="barras" id="barras"></div>
+    <div class="ejes"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>
+  </div>
+  <div class="reg-n">
+    <b id="r-hora">07:00</b>
+    <span id="r-ghi">0 W/m²</span>
+    <span id="r-kwh">0 kWh/m²</span>
+  </div>
+</aside>
+
+<script src="js/idioma.js"></script>
+<script src="js/luz.js"></script>
+<script src="js/sol.js"></script>
+<script src="js/aparece.js"></script>
+</body>
+</html>

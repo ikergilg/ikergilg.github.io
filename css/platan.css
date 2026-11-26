@@ -1,0 +1,154 @@
+/* Página de Platan. Usa la marca de Platan, no la del portfolio:
+   negro cálido, dorado del icono, texto crema y Geist. */
+
+@font-face{font-family:"Geist";src:url("../assets/fonts/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --fondo:#0e0d0b;
+  --sup:#171613;
+  --oro:#e6bc62;
+  --tinta:#14110b;
+  --tx:#f3ead8;
+  --tx2:#c9bfae;
+  --tx3:#948b7a;
+  --linea:rgb(243 234 216 / .12);
+  --margen:56px;
+  --suave:cubic-bezier(.16,1,.3,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--tx);font-family:"Geist",system-ui,sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:6px}
+html[lang="es"] body [lang="en"],html[lang="en"] body [lang="es"]{display:none!important}
+
+.salto{position:fixed;left:16px;top:-80px;z-index:9;background:var(--oro);color:var(--tinta);padding:10px 16px;border-radius:999px;font-weight:600}
+.salto:focus{top:16px}
+.w{max-width:1320px;margin:0 auto;padding-left:var(--margen);padding-right:var(--margen)}
+
+/* ---------- Cabecera ---------- */
+.cab{position:fixed;left:0;right:0;top:0;z-index:5;background:linear-gradient(rgb(14 13 11 / .94) 35%,rgb(14 13 11 / 0))}
+.cab-w{max-width:1320px;margin:0 auto;padding:0 var(--margen);height:76px;display:flex;align-items:center;justify-content:space-between}
+.volver{font-weight:600;font-size:17px;display:inline-flex;gap:10px;align-items:center;transition:color .2s}
+.volver:hover{color:var(--oro)}
+.idi{display:flex;background:var(--sup);border-radius:999px;padding:4px;font-size:13px;font-weight:600}
+.idi button{padding:6px 12px;border-radius:999px;color:var(--tx3);transition:background .2s,color .2s}
+.idi button[aria-pressed="true"]{background:var(--oro);color:var(--tinta)}
+
+/* ---------- Portada ---------- */
+.portada{min-height:100dvh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
+.portada-w{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.marca{display:flex;align-items:center;gap:22px}
+.logo{width:88px;height:88px;border-radius:22px}
+h1{font-weight:800;font-size:clamp(64px,8.4vw,128px);line-height:.9;letter-spacing:-.05em}
+h1 i{font-style:normal;color:var(--oro)}
+.lema{font-weight:600;font-size:clamp(24px,2.7vw,38px);line-height:1.12;letter-spacing:-.03em;max-width:15em;margin-top:30px}
+.ficha{margin-top:36px;max-width:30em}
+.ficha div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--linea)}
+.ficha div:first-child{border-top:0}
+.ficha dt{color:var(--tx3);font-size:15px;padding-top:2px}
+.ficha dd{font-weight:500}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.bt{height:52px;padding:0 24px;border-radius:16px;display:inline-flex;align-items:center;font-size:17px;font-weight:600;background:var(--sup);box-shadow:inset 0 0 0 1px var(--linea);transition:background .2s,box-shadow .2s}
+.bt:hover{box-shadow:inset 0 0 0 1px rgb(243 234 216 / .34)}
+.bt.p{background:var(--oro);color:var(--tinta);box-shadow:none}
+.bt.p:hover{background:#f0cc7c}
+
+/* ---------- Teléfono ----------
+   iPhone dibujado en CSS, con las proporciones reales: marco de titanio, pantalla de
+   esquinas redondas, barra de estado con isla, y la franja inferior con el indicador
+   de inicio. Las capturas miden 390 x 762: junto con la barra (54) y la franja (30)
+   dan la pantalla completa de un iPhone, así que nada queda tapado por el marco.
+   --a es el ancho del teléfono y --s el de su pantalla. */
+.movil{--a:270px;--s:calc(var(--a)*.938);position:relative;width:var(--a);padding:calc(var(--a)*.031);border-radius:calc(var(--a)*.172);background:linear-gradient(140deg,#77736a,#34312c 20%,#1d1c19 48%,#3b3833 80%,#191816);box-shadow:inset 0 0 0 calc(var(--a)*.004) rgb(170 164 150 / .4),inset 0 0 0 calc(var(--a)*.017) #060606,0 50px 90px rgb(0 0 0 / .6),0 12px 30px rgb(0 0 0 / .45)}
+/* Botones laterales: volumen a la izquierda, encendido a la derecha. */
+.movil::before,.movil::after{content:"";position:absolute;width:calc(var(--a)*.012);background:#2f2c28}
+.movil::before{left:calc(var(--a)*-.009);top:23%;height:7.2%;border-radius:2px 0 0 2px;box-shadow:0 calc(var(--a)*.19) 0 #2f2c28}
+.movil::after{right:calc(var(--a)*-.009);top:28%;height:11.5%;border-radius:0 2px 2px 0}
+.pant{position:relative;z-index:1;border-radius:calc(var(--a)*.141);overflow:hidden;background:#0e0d0b}
+.pant img{width:100%;border-radius:0}
+.barra{position:relative;height:calc(var(--s)*.1385);display:flex;align-items:center;justify-content:space-between;padding:calc(var(--s)*.022) calc(var(--s)*.078) 0 calc(var(--s)*.128);font-size:calc(var(--s)*.0445);font-weight:600;letter-spacing:-.01em;color:var(--tx)}
+.barra b{font-weight:600}
+.barra i{position:absolute;left:50%;top:calc(var(--s)*.028);width:calc(var(--s)*.318);height:calc(var(--s)*.094);translate:-50% 0;border-radius:999px;background:#000}
+/* Derecha de la barra: cobertura y wifi (dibujo) y la batería con su porcentaje dentro, como en iOS:
+   la parte cargada va opaca, el resto translúcido y el número oscuro encima. */
+.barra u{display:flex;align-items:center;gap:calc(var(--s)*.014);text-decoration:none}
+.barra u::before{content:"";width:calc(var(--s)*.1005);height:calc(var(--s)*.0318);background:url("../assets/ios-estado.svg") center / contain no-repeat}
+.barra em{position:relative;font-style:normal;width:calc(var(--s)*.069);height:calc(var(--s)*.0334);border-radius:calc(var(--s)*.0098);background:linear-gradient(90deg,var(--tx) 86%,rgb(243 234 216 / .42) 86%);color:#0e0d0b;font-size:calc(var(--s)*.0292);font-weight:700;line-height:calc(var(--s)*.0338);text-align:center;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.barra em::after{content:"";position:absolute;left:calc(100% + var(--s)*.0034);top:33%;width:calc(var(--s)*.0042);height:34%;border-radius:0 calc(var(--s)*.004) calc(var(--s)*.004) 0;background:rgb(243 234 216 / .45)}
+.base{position:relative;height:calc(var(--s)*.077)}
+.base i{position:absolute;left:50%;bottom:calc(var(--s)*.021);width:calc(var(--s)*.344);height:calc(var(--s)*.0128);translate:-50% 0;border-radius:999px;background:var(--tx);opacity:.92}
+
+/* Grosor: js/proyecto.js apila diez láminas detrás de cada teléfono del escaparate.
+   Al girarlo se ve el canto, con las esquinas redondeadas incluidas. */
+.escaparate .movil{transform-style:preserve-3d}
+.lomo{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#77736a,#3a3732 22%,#262421 55%,#4d4942 88%,#2a2825);transform:translateZ(calc(var(--k)*var(--a)*-.0115));pointer-events:none}
+
+/* Escaparate: tres teléfonos en abanico con profundidad. */
+.escaparate{position:relative;height:min(78vh,640px);perspective:1500px;transform-style:preserve-3d}
+.escaparate .movil{position:absolute;left:50%;top:50%;will-change:transform}
+.escaparate .centro{--a:clamp(210px,19vw,280px);transform:translate3d(-50%,calc(-50% + var(--y,0px)),60px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.escaparate .lado{--a:clamp(180px,16vw,236px)}
+.escaparate .izq{transform:translate3d(calc(-50% - var(--sep,150px)),calc(-46% + var(--y,0px)),-80px) rotateY(calc(24deg + var(--ry,0deg))) rotateX(var(--rx,0deg))}
+.escaparate .der{transform:translate3d(calc(-50% + var(--sep,150px)),calc(-46% + var(--y,0px)),-80px) rotateY(calc(-24deg + var(--ry,0deg))) rotateX(var(--rx,0deg))}
+
+/* ---------- Recorrido: el teléfono se queda fijo y cambia de pantalla ---------- */
+.recorrido{padding-top:60px;padding-bottom:40px}
+h2{font-weight:800;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.045em}
+.recorrido-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:60px;margin-top:30px}
+.paso{min-height:82vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.dentro{font-size:15px;font-weight:600;color:var(--oro);margin-bottom:12px}
+.paso h3{font-weight:800;font-size:clamp(34px,4vw,56px);line-height:1;letter-spacing:-.04em}
+.paso ul{margin-top:26px;max-width:24em}
+.paso li{padding:14px 0;border-top:1px solid var(--linea);font-size:clamp(18px,1.5vw,21px);color:var(--tx2)}
+.paso li:first-child{border-top:0}
+.enlinea{display:none}
+.fijo{position:sticky;top:0;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center}
+.grande{--a:min(310px,37vh)}
+/* Las pantallas van una al lado de otra; --x (lo pone js/proyecto.js) dice cuál se ve. */
+.carril{overflow:hidden;aspect-ratio:390 / 762}
+.pista{display:flex;width:calc(var(--n)*100%);height:100%;transform:translate3d(calc(var(--x,0)*-100%/var(--n)),0,0);will-change:transform}
+.pista img{width:calc(100%/var(--n));height:100%;object-fit:cover}
+.nota{color:var(--tx3);font-size:14px;margin-top:10px}
+
+/* ---------- Cierre ---------- */
+.cierre{padding-top:120px;padding-bottom:140px}
+.cierre .lema{margin-top:0;font-size:clamp(30px,4.6vw,64px);max-width:13em}
+
+/* Botón de movimiento: solo aparece si el sistema pide menos movimiento. */
+.mov{display:none;position:fixed;left:var(--margen);bottom:22px;z-index:6;font-size:14px;font-weight:600;padding:12px 18px;border-radius:14px;background:var(--oro);color:var(--tinta)}
+html.mueve .mov{background:var(--sup);color:var(--tx2);box-shadow:inset 0 0 0 1px var(--linea);font-weight:500}
+html.mueve .mov .t-no,html:not(.mueve) .mov .t-si{display:none}
+@media (prefers-reduced-motion:reduce){.mov{display:inline-flex}}
+
+/* ---------- Aparición al bajar (la activa js/aparece.js) ---------- */
+html.con-ap .ap{opacity:0;translate:0 28px;transition:opacity 1s var(--suave),translate 1s var(--suave)}
+html.con-ap .ap.visto{opacity:1;translate:none}
+html.con-ap .ap.fin{transition:none}
+html:not(.mueve) *{transition:none!important}
+
+/* ---------- Tablet y móvil ---------- */
+@media (max-width:899px){
+  :root{--margen:20px}
+  body{font-size:17px}
+  .cab-w{height:64px}
+  .portada{padding:96px 0 40px}
+  .portada-w{grid-template-columns:1fr;gap:20px}
+  .logo{width:64px;height:64px;border-radius:16px}
+  .marca{gap:16px}
+  .escaparate{height:470px;margin:0 calc(var(--margen)*-1);--sep:104px}
+  .escaparate .centro{--a:196px}
+  .escaparate .lado{--a:164px}
+  .recorrido-w{grid-template-columns:1fr;margin-top:10px}
+  .fijo{display:none}
+  .paso{min-height:0;padding:50px 0 20px}
+  .enlinea{display:block;--a:min(250px,70vw);margin:34px auto 0}
+  .cierre{padding-top:80px;padding-bottom:100px}
+}
+
+/* En las páginas de proyecto el botón solo se enseña para activar el movimiento; quitarlo se hace desde inicio. */
+html.mueve .mov{display:none!important}

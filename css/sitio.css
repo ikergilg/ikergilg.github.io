@@ -1,0 +1,277 @@
+/* Portfolio Iker Gil García. Dirección "Mediodía".
+   Capas (z-index): 0 cielo, 2 contenido, 3 velo, 4 astros, 5 cabecera, 6 registro, 9 enlace de salto. */
+
+@font-face{font-family:"Bricolage Grotesque";src:url("../assets/fonts/bricolage-grotesque.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("../assets/fonts/geist-mono.ttf") format("truetype");font-weight:400;font-display:swap}
+
+:root{
+  --noche-fondo:#04060d;
+  --tinta:#030614;            /* sombra: negro azulado, como bajo cielo despejado */
+  --tx:#f4f0e7;
+  --tx2:#bcc1cf;
+  --tx3:#979eb3;
+  --luz:#fff1d6;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r:34px;
+  --margen:56px;
+  /* Valores que escribe js/sol.js en cada cuadro */
+  --sx1:0;--sy1:0;            /* desplazamiento de sombra por unidad de altura */
+  --so:0;                     /* intensidad de la luz directa, 0 a 1 */
+  --ang:0deg;                 /* de dónde viene la luz */
+  --noche:0;                  /* 0 de día, 1 de noche */
+  --solrgb:255 246 232;
+  --nucleo:255 255 255;
+  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--noche-fondo);color:var(--tx);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--luz);outline-offset:3px;border-radius:6px}
+
+/* Un solo idioma visible. */
+html[lang="es"] body [lang="en"],html[lang="en"] body [lang="es"]{display:none!important}
+
+.salto{position:fixed;left:16px;top:-80px;z-index:9;background:var(--luz);color:#17130a;padding:10px 16px;border-radius:999px;font-weight:600}
+.salto:focus{top:16px}
+
+/* ---------- Cielo ----------
+   Cuatro estados reales que se funden según la altura del sol:
+   noche (fondo), crepúsculo, hora dorada y día. Oscuro a propósito,
+   como una foto expuesta para las luces. */
+.cielo{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(#020308,#04060d 60%,#05070f)}
+.capa{position:absolute;inset:0;opacity:0;will-change:opacity}
+.capa.crep{background:linear-gradient(#070b20,#0c0d24 40%,#0a0a1c 70%,#05060f)}
+.capa.dorada{background:linear-gradient(#0d1330,#15132e 36%,#131024 66%,#090914)}
+.capa.dia{background:linear-gradient(#0b1a3a,#0a1630 32%,#081124 64%,#060b18)}
+.cielo::after{content:"";position:absolute;inset:0;background-image:var(--grano);opacity:.1;mix-blend-mode:overlay}
+
+/* Lienzo de los puntos de luz (sol, estrellas y curva). Va por detrás del contenido. */
+#luz{position:fixed;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none}
+html.gl .disco,html.gl .barras i{display:none}
+html.gl .corona{opacity:.5}
+/* Banda inferior: un suelo oscuro tapa el contenido y, encima, la curva de puntos. */
+.suelo{position:fixed;left:0;right:0;bottom:0;height:230px;z-index:5;pointer-events:none;background:linear-gradient(rgb(3 5 12 / 0),rgb(3 5 12 / .97) 52%)}
+#luz2{position:fixed;left:0;bottom:0;width:100%;height:230px;z-index:6;pointer-events:none}
+html.gl-sin-banda .suelo{display:none}
+
+/* Sol: núcleo pequeño y saturado, corona que lo desborda y resplandor atmosférico.
+   El grupo se suma a la página en modo "screen", como la luz. */
+.astros{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.halo{position:absolute;left:0;top:0;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;border-radius:50%;opacity:0;will-change:transform,opacity}
+.halo.blanco{background:radial-gradient(closest-side,rgb(150 180 255 / .2),rgb(120 160 255 / .09) 20%,rgb(110 150 255 / .03) 46%,rgb(110 150 255 / 0) 72%)}
+.halo.calido{background:radial-gradient(closest-side,rgb(255 150 96 / .3),rgb(240 110 86 / .13) 22%,rgb(190 80 110 / .05) 48%,rgb(190 80 110 / 0) 74%)}
+.sol{position:absolute;left:0;top:0;width:0;height:0;opacity:0;will-change:transform,opacity}
+.sol i{position:absolute;left:0;top:0;border-radius:50%}
+.corona{width:34vmin;height:34vmin;margin:-17vmin;background:radial-gradient(closest-side,rgb(var(--solrgb) / .95),rgb(var(--solrgb) / .5) 11%,rgb(var(--solrgb) / .2) 27%,rgb(var(--solrgb) / .07) 52%,rgb(var(--solrgb) / 0) 100%)}
+.disco{width:5.4vmin;height:5.4vmin;margin:-2.7vmin;background:radial-gradient(closest-side,rgb(var(--nucleo)),rgb(var(--nucleo)) 60%,rgb(var(--solrgb)) 84%,rgb(var(--solrgb) / 0) 100%)}
+
+/* ---------- Estructura ---------- */
+.w{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:76px var(--margen) 150px}
+.cab{position:fixed;left:0;right:0;top:0;z-index:5}
+.cab::before{content:"";position:absolute;left:0;right:0;top:0;height:130px;background:linear-gradient(rgb(3 5 12 / .94) 30%,rgb(3 5 12 / 0));opacity:var(--noche);pointer-events:none;z-index:-1}
+.cab-w{max-width:1320px;margin:0 auto;padding:0 var(--margen);height:76px;display:flex;align-items:center;gap:34px}
+.yo{font-weight:600;font-size:18px;letter-spacing:-.01em;margin-right:auto}
+.pildora{display:flex;align-items:center;gap:22px;background:rgb(6 9 20 / .88);border-radius:999px;padding:4px 4px 4px 24px}
+.cab nav{display:flex;gap:26px;font-size:16px;color:var(--tx2)}
+.cab nav a{transition:color .2s}
+.cab nav a:hover{color:var(--tx)}
+.idi{display:flex;font-family:var(--mono);font-size:12px}
+.idi button{padding:7px 12px;border-radius:999px;color:var(--tx2);transition:background .2s,color .2s}
+.idi button[aria-pressed="true"]{background:var(--tx);color:#10131c}
+
+/* ---------- Sombras: geometría de reloj de sol ----------
+   La página es un plano visto desde arriba, con el sur arriba. Un objeto a altura
+   "alto" proyecta una sombra de longitud alto / tan(altura solar), en sentido
+   contrario al acimut del sol. Todas las sombras son paralelas, como las reales.
+   ::before es la sombra directa (dura); ::after, la penumbra de luz ambiente. */
+[data-alto]{--alto:8}
+[data-alto="4"]{--alto:4}
+[data-alto="5"]{--alto:5}
+[data-alto="7"]{--alto:7}
+[data-alto="10"]{--alto:10}
+[data-alto="18"]{--alto:18}
+[data-alto="34"]{--alto:34}
+.caja{position:relative}
+.caja::before,.caja::after,.bt::before,.bt::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--tinta);pointer-events:none;will-change:transform,opacity}
+.caja::before,.bt::before{filter:blur(6px);transform:translate3d(calc(var(--sx1)*var(--alto)*1px),calc(var(--sy1)*var(--alto)*1px),0);opacity:calc(var(--so)*.66)}
+.caja::after,.bt::after{filter:blur(26px);transform:translate3d(calc(var(--sx1)*var(--alto)*.22px),calc(var(--sy1)*var(--alto)*.22px + 5px),0);opacity:calc(.2 + var(--so)*.32)}
+.bt::before{filter:blur(3px)}
+.bt::after{filter:blur(14px)}
+.sombra{position:absolute;inset:0;z-index:-1;color:var(--tinta);pointer-events:none;user-select:none;will-change:transform,opacity}
+.sombra.a{filter:blur(2.5px);transform:translate3d(calc(var(--sx1)*var(--alto)*1px),calc(var(--sy1)*var(--alto)*1px),0);opacity:calc(var(--so)*.62)}
+.sombra.b{filter:blur(14px);transform:translate3d(calc(var(--sx1)*var(--alto)*.3px),calc(var(--sy1)*var(--alto)*.3px + 3px),0);opacity:calc(.16 + var(--so)*.3)}
+
+/* ---------- Portada ---------- */
+/* La jornada mide casi tres pantallas; la escena se queda fija mientras se recorre. */
+.jornada{height:185vh;margin-top:-76px}
+.escena{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:182px}
+.portada{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4.4vw,64px);align-items:center;width:100%;max-width:920px;margin:0 auto}
+.rol{font-family:var(--mono);font-size:13px;color:var(--tx2);margin-bottom:14px}
+.titular{position:relative;font-weight:600;font-size:clamp(38px,min(5.2vw,8.6vh),76px);line-height:.98;letter-spacing:-.04em}
+.texto{position:relative;z-index:1}
+.sub{font-size:clamp(17px,1.4vw,20px);color:var(--tx2);max-width:25em;margin-top:20px}
+.acc{display:flex;gap:10px;margin-top:36px;flex-wrap:wrap}
+.portada .acc{margin-top:26px}
+.bt{position:relative;height:48px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;font-size:16px;font-weight:500;background:#0c1226;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .14);transition:background .2s,box-shadow .2s}
+.bt:hover{background:#121830;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .22)}
+.bt:active{background:#070a16}
+.bt.p{background:var(--luz);color:#17130a;font-weight:600;box-shadow:none}
+.bt.p:hover{background:#fff}
+
+/* La foto es una tarjeta en 3D: js/sol.js le da --rx y --ry para que mire al sol. */
+.foto{height:min(41vh,390px);aspect-ratio:4 / 5;border-radius:var(--r);transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.marco{position:relative;height:100%;border-radius:var(--r);overflow:hidden;background:#b9bbc0}
+.marco img{width:100%;height:100%;object-fit:cover}
+/* Luz del sol sobre la foto: entra por el lado del sol y se apaga por el contrario. */
+.luz{position:absolute;inset:-60%;background:linear-gradient(90deg,rgb(var(--solrgb) / .5),rgb(var(--solrgb) / 0) 50%,rgb(3 6 20 / .34));transform:rotate(var(--ang));opacity:var(--so);mix-blend-mode:soft-light;pointer-events:none;will-change:transform,opacity}
+.tinte{position:absolute;inset:0;background:#0b1438;opacity:calc(var(--noche)*.62);mix-blend-mode:multiply;pointer-events:none;will-change:opacity}
+
+/* ---------- Ficha ---------- */
+.ficha{display:flex;flex-wrap:wrap;gap:22px 52px;padding:110px 0 120px;font-size:17px}
+.ficha div{max-width:17em}
+.ficha dt{font-family:var(--mono);font-size:12px;color:var(--tx3);margin-bottom:5px}
+
+/* ---------- Proyectos ---------- */
+.h2{position:relative;font-weight:600;font-size:clamp(38px,4.2vw,60px);line-height:1;letter-spacing:-.035em}
+.proyectos{padding:30px 0 150px}
+.fila{display:grid;grid-template-columns:repeat(4,1fr);gap:44px;margin-top:70px}
+.obj:nth-child(2){margin-top:74px}
+.obj:nth-child(3){margin-top:24px}
+.obj:nth-child(4){margin-top:108px}
+.tile{display:block;width:96px;height:96px;border-radius:24px;margin-bottom:28px}
+.tile img{border-radius:24px;width:96px;height:96px}
+.tile.vacio{background:#1a2440;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .08)}
+.obj h3{font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-.025em}
+.obj p{color:var(--tx2);font-size:17px;margin-top:8px;max-width:15em}
+.obj .est{font-family:var(--mono);font-size:12px;color:var(--tx);margin-top:16px}
+.obj.pt .est{color:var(--tx3)}
+
+/* ---------- Trayectoria ---------- */
+.tray{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2fr);gap:40px 60px;padding:0 0 160px}
+.tray .h2{position:sticky;top:120px;align-self:start}
+.hitos{list-style:none}
+.hito{display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:8px 28px;padding:32px 0;border-top:1px solid rgb(244 240 231 / .13)}
+.hito:first-child{border-top:0;padding-top:4px}
+.cuando{font-family:var(--mono);font-size:12.5px;color:var(--tx3);padding-top:9px}
+.hito h3{font-weight:600;font-size:clamp(24px,2.2vw,30px);line-height:1.1;letter-spacing:-.025em}
+.donde{color:var(--tx2);font-size:17px;margin-top:5px}
+.que{color:var(--tx2);margin-top:14px;max-width:34em}
+
+/* ---------- Formación y herramientas ---------- */
+.saber{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px 80px;padding:0 0 170px}
+.lista{margin-top:44px}
+.lista div{padding:20px 0;border-top:1px solid rgb(244 240 231 / .13)}
+.lista div:first-child{border-top:0;padding-top:0}
+.lista dt{font-weight:600;font-size:21px;letter-spacing:-.015em;line-height:1.2}
+.lista dd{color:var(--tx2);font-size:17px;margin-top:5px;max-width:30em}
+.lista.grande dt{font-family:var(--mono);font-weight:400;font-size:12.5px;letter-spacing:0;color:var(--tx3)}
+.lista.grande dd{color:var(--tx);font-size:clamp(21px,2vw,27px);font-weight:500;letter-spacing:-.02em;line-height:1.25;margin-top:8px}
+
+/* ---------- Contacto ---------- */
+.contacto{padding:60px 0 40px;min-height:62vh}
+.correo{display:inline-block;margin-top:34px;font-weight:500;font-size:clamp(22px,4.1vw,58px);letter-spacing:-.03em;line-height:1.1;border-bottom:2px solid rgb(244 240 231 / .25);padding-bottom:6px;transition:border-color .2s}
+.correo:hover{border-color:var(--luz)}
+
+/* ---------- Registro: el sol convertido en dato ---------- */
+.registro{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 34px;align-items:end;padding:0 var(--margen) 16px;font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--tx3);pointer-events:none}
+.reg-t{max-width:25em;grid-column:1}
+.reg-g{grid-column:2;grid-row:1 / span 2}
+.reg-n{grid-column:3;grid-row:1 / span 2;text-align:right;min-width:11.5em}
+.reg-t b{display:block;font-weight:400;color:var(--tx);font-size:12px}
+.barras{display:flex;align-items:flex-end;gap:2px;height:76px;border-bottom:1px solid rgb(244 240 231 / .2)}
+.barras i{flex:1;height:100%;background:var(--luz);border-radius:1px 1px 0 0;transform-origin:50% 100%;transform:scaleY(0);opacity:.55;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .3s}
+.barras i.on{transform:scaleY(var(--v))}
+.barras i.ahora{opacity:1}
+.ejes{display:flex;justify-content:space-between;margin-top:5px;font-size:10px}
+.reg-n b{display:block;font-weight:400;font-size:28px;line-height:1.05;letter-spacing:-.03em;color:var(--tx)}
+.reg-n span{display:block;font-variant-numeric:tabular-nums}
+
+.pie{display:flex;justify-content:space-between;gap:20px;padding:26px 0 0;border-top:1px solid rgb(244 240 231 / .13);font-family:var(--mono);font-size:12px;color:var(--tx3)}
+
+/* ---------- Aparición al bajar (la activa js/aparece.js) ---------- */
+html.con-ap .ap{opacity:0;translate:0 28px;transition:opacity 1s cubic-bezier(.16,1,.3,1),translate 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0)*90ms)}
+html.con-ap .ap.visto{opacity:1;translate:none}
+html.con-ap .ap.fin{transition:none}
+.fila .obj:nth-child(2),.hito:nth-child(2),.lista div:nth-child(2){--d:1}
+.fila .obj:nth-child(3),.hito:nth-child(3),.lista div:nth-child(3){--d:2}
+.fila .obj:nth-child(4),.hito:nth-child(4),.lista div:nth-child(4){--d:3}
+
+/* Botón de movimiento: solo aparece si el sistema pide menos movimiento. */
+.mov{display:none;grid-column:1;justify-self:start;pointer-events:auto;font-family:var(--mono);font-size:11.5px;color:var(--tx);background:#0a0e1d;padding:8px 13px;border-radius:999px;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .16);transition:color .2s,box-shadow .2s}
+.mov:hover{box-shadow:inset 0 0 0 1px rgb(255 255 255 / .4)}
+html.mueve .mov .t-no,html:not(.mueve) .mov .t-si{display:none}
+@media (prefers-reduced-motion:reduce){.mov{display:inline-flex}}
+
+/* La entrada la anima js/sol.js cuadro a cuadro: si el script no corre, todo queda visible. */
+html:not(.mueve) *{transition:none!important}
+
+/* ---------- Tablet y móvil ---------- */
+@media (max-width:1023px){
+  .fila{grid-template-columns:repeat(2,1fr);gap:56px 40px}
+  .obj:nth-child(n){margin-top:0}
+  .obj:nth-child(even){margin-top:56px}
+  .reg-t span{display:none}
+  .tray{grid-template-columns:1fr;gap:36px}
+  .tray .h2{position:static}
+  .saber{gap:70px 44px}
+}
+@media (max-width:767px){
+  :root{--margen:20px;--r:26px}
+  body{font-size:17px}
+  .w{padding:64px var(--margen) 130px}
+  .cab-w{height:64px;gap:10px}
+  .pildora{padding:4px}
+  .cab nav{display:none}
+  .corona{width:44vmin;height:44vmin;margin:-22vmin}
+  .disco{width:8vmin;height:8vmin;margin:-4vmin}
+  .jornada{margin-top:-64px}
+  .escena{padding-bottom:132px}
+  .portada{grid-template-columns:1fr;gap:14px}
+  .foto{height:auto;width:100px}
+  .rol{margin-bottom:8px}
+  .titular{font-size:clamp(26px,8vw,34px)}
+  .titular br{display:none}
+  .sub{font-size:16px;margin-top:10px}
+  .acc,.portada .acc{margin-top:16px;gap:6px}
+  .bt{height:42px;padding:0 14px;font-size:15px}
+  .ficha{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;padding:70px 0 90px;font-size:16px}
+  .proyectos{padding-bottom:100px}
+  .tray{padding-bottom:100px}
+  .hito{grid-template-columns:1fr;gap:6px;padding:26px 0}
+  .cuando{padding-top:0}
+  .saber{grid-template-columns:1fr;gap:80px;padding-bottom:110px}
+  .lista{margin-top:30px}
+  .fila{grid-template-columns:1fr;gap:44px;margin-top:44px}
+  .obj:nth-child(n){margin-top:0}
+  .obj{display:grid;grid-template-columns:72px 1fr;column-gap:20px;align-items:start}
+  .obj .tile{grid-row:1 / span 3;width:72px;height:72px;border-radius:18px;margin:0}
+  .obj .tile img{width:72px;height:72px;border-radius:18px}
+  .obj h3{font-size:24px}
+  .obj p{font-size:16px;margin-top:5px}
+  .obj .est{margin-top:10px}
+  .registro{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;padding:0 var(--margen) 12px;font-size:10.5px}
+  .suelo,#luz2{height:176px}
+  .reg-t{display:none}
+  .mov{grid-column:1 / -1;grid-row:1}
+  .reg-g{grid-column:1;grid-row:2}
+  .reg-n{grid-column:2;grid-row:2;min-width:0}
+  .barras{height:48px;gap:1px}
+  .reg-n b{font-size:20px}
+  .reg-n #r-kwh{display:none}
+}
+
+/* ---------- Proyecto con página propia: toda la ficha es el enlace ---------- */
+.obj{position:relative}
+.obj h3 a::after{content:"";position:absolute;inset:-14px}
+.ver{font-family:var(--mono);font-size:12px;color:var(--luz);margin-top:12px;transition:translate .3s cubic-bezier(.16,1,.3,1)}
+.obj .tile{transition:translate .4s cubic-bezier(.16,1,.3,1)}
+.obj:has(a):hover .tile{translate:0 -6px}
+.obj:has(a):hover .ver{translate:6px 0}
+
+/* Sin movimiento, el botón para activarlo tiene que verse: es lo único que anima la página. */
+html:not(.mueve) .mov{background:var(--luz);color:#17130a;font-size:13px;padding:11px 18px;box-shadow:none}
+html:not(.mueve) .mov:hover{background:#fff;box-shadow:none}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Optimizador 3.0TD">
+  <!-- Seis periodos de potencia contratada, P1 a P6: en 3.0TD cada uno es igual o mayor que el anterior. -->
+  <rect width="512" height="512" fill="#fff1d6"/>
+  <g fill="#14110b">
+    <rect x="72"  y="298" width="44" height="110" rx="9"/>
+    <rect x="137" y="298" width="44" height="110" rx="9"/>
+    <rect x="202" y="238" width="44" height="170" rx="9"/>
+    <rect x="267" y="238" width="44" height="170" rx="9"/>
+    <rect x="332" y="164" width="44" height="244" rx="9"/>
+    <rect x="397" y="104" width="44" height="304" rx="9"/>
+  </g>
+</svg>

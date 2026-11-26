@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Licitaciones">
+  <!-- Un pliego cuyo contenido ya es una tabla: del documento a la base de datos. -->
+  <rect width="512" height="512" fill="#2b47f5"/>
+  <g fill="none" stroke="#f4f0e7" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="138" y="92" width="236" height="328" rx="30"/>
+    <path d="M186 158h96"/>
+    <path d="M138 222h236M138 320h236M232 222v198"/>
+  </g>
+</svg>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es" data-titulo-es="Platan · Iker Gil García" data-titulo-en="Platan · Iker Gil García">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platan · Iker Gil García</title>
+<meta name="description" content="Platan: aplicación web de finanzas personales, abierta al público. Todo tu dinero, a tu manera, en un solo sitio.">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/platan.css">
+<script>
+/* Idioma y movimiento antes de pintar, para que no parpadee. */
+(function(){var l;try{l=localStorage.getItem('idioma')}catch(e){}
+if(l!=='es'&&l!=='en'){var n=(navigator.language||'es').slice(0,2).toLowerCase();l=(n==='es'||n==='ca'||n==='gl'||n==='eu')?'es':'en'}
+document.documentElement.lang=l;
+var m;try{m=localStorage.getItem('movimiento')}catch(e){}
+if(m?m==='si':!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mueve')})();
+</script>
+</head>
+<body>
+
+<a class="salto" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="cab"><div class="cab-w">
+  <a class="volver" href="../#proyectos"><span aria-hidden="true">←</span> Iker Gil García</a>
+  <div class="idi" role="group" aria-label="Idioma / Language">
+    <button type="button" data-idioma="es">ES</button>
+    <button type="button" data-idioma="en">EN</button>
+  </div>
+</div></header>
+
+<main id="contenido">
+  <section class="portada">
+    <div class="w portada-w">
+      <div class="texto">
+        <div class="marca ap">
+          <img class="logo" src="../material/platan/logo-platan.svg" width="88" height="88" alt="">
+          <h1>Platan<i>.</i></h1>
+        </div>
+        <p class="lema ap"><span lang="es">Todo tu dinero, a tu manera, en un solo sitio.</span><span lang="en">All your money, your way, in one place.</span></p>
+        <dl class="ficha ap">
+          <div><dt><span lang="es">Tipo</span><span lang="en">Type</span></dt><dd><span lang="es">Aplicación web de finanzas personales</span><span lang="en">Personal finance web app</span></dd></div>
+          <div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">En uso, abierta al público</span><span lang="en">In use, open to the public</span></dd></div>
+          <div><dt><span lang="es">Para quién</span><span lang="en">For</span></dt><dd><span lang="es">Personas con más de un ingreso</span><span lang="en">People with more than one income</span></dd></div>
+          <div><dt><span lang="es">Datos</span><span lang="en">Data</span></dt><dd><span lang="es">Sin conexión con el banco</span><span lang="en">No bank connection</span></dd></div>
+        </dl>
+        <div class="acc ap">
+          <a class="bt p" href="https://platan.web.app" target="_blank" rel="noopener"><span lang="es">Abrir Platan</span><span lang="en">Open Platan</span></a>
+          <a class="bt" href="https://platan.web.app/?demo" target="_blank" rel="noopener"><span lang="es">Probar sin cuenta</span><span lang="en">Try without an account</span></a>
+        </div>
+      </div>
+
+      <!-- Tres pantallas reales de la app. js/proyecto.js las mueve con el scroll y el cursor. -->
+      <div class="escaparate" aria-hidden="true">
+        <div class="movil lado izq"><div class="pant"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img src="../material/platan/iphone-gastos.jpg" width="1170" height="2286" alt=""><div class="base"><i></i></div></div></div>
+        <div class="movil lado der"><div class="pant"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img src="../material/platan/iphone-ingresos.jpg" width="1170" height="2286" alt=""><div class="base"><i></i></div></div></div>
+        <div class="movil centro"><div class="pant"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img src="../material/platan/iphone-inicio.jpg" width="1170" height="2286" alt=""><div class="base"><i></i></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="recorrido w">
+    <h2 class="ap"><span lang="es">Qué hace</span><span lang="en">What it does</span></h2>
+    <div class="recorrido-w">
+      <div class="pasos">
+        <article class="paso" data-pantalla="0">
+          <h3 class="ap"><span lang="es">Inicio</span><span lang="en">Home</span></h3>
+          <ul class="ap">
+            <li><span lang="es">Saldo total y su evolución.</span><span lang="en">Total balance and how it evolves.</span></li>
+            <li><span lang="es">Presupuesto del mes: gastado y disponible.</span><span lang="en">Monthly budget: spent and available.</span></li>
+            <li><span lang="es">Cobros y tareas pendientes.</span><span lang="en">Pending payments and tasks.</span></li>
+          </ul>
+          <div class="movil enlinea"><div class="pant"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/platan/iphone-inicio.jpg" width="1170" height="2286" alt="Pantalla de inicio de Platan con datos de ejemplo"><div class="base"><i></i></div></div></div>
+        </article>
+        <article class="paso" data-pantalla="1">
+          <h3 class="ap"><span lang="es">Gastos</span><span lang="en">Spending</span></h3>
+          <ul class="ap">
+            <li><span lang="es">Gasto del mes frente al presupuesto.</span><span lang="en">Monthly spending against the budget.</span></li>
+            <li><span lang="es">Reparto por categoría.</span><span lang="en">Breakdown by category.</span></li>
+            <li><span lang="es">Gasto diario y buscador.</span><span lang="en">Daily spending and search.</span></li>
+          </ul>
+          <div class="movil enlinea"><div class="pant"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/platan/iphone-gastos.jpg" width="1170" height="2286" alt="Pantalla de gastos de Platan con datos de ejemplo"><div class="base"><i></i></div></div></div>
+        </article>
+        <article class="paso" data-pantalla="2">
+          <h3 class="ap"><span lang="es">Ingresos</span><span lang="en">Income</span></h3>
+          <ul class="ap">
+            <li><span lang="es">Ingresos del mes por fuente: nómina, clases, tiendas y otros.</span><span lang="en">Monthly income by source: salary, lessons, shops and others.</span></li>
+            <li><span lang="es">Previsto frente a cobrado.</span><span lang="en">Expected against received.</span></li>
+            <li><span lang="es">Lo extra, separado para el ahorro.</span><span lang="en">The extra, set aside for savings.</span></li>
+          </ul>
+          <div class="movil enlinea"><div class="pant"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/platan/iphone-ingresos.jpg" width="1170" height="2286" alt="Pantalla de ingresos de Platan con datos de ejemplo"><div class="base"><i></i></div></div></div>
+        </article>
+        <article class="paso" data-pantalla="3">
+          <p class="dentro ap"><span lang="es">Dentro de ingresos</span><span lang="en">Inside income</span></p>
+          <h3 class="ap"><span lang="es">Clases</span><span lang="en">Lessons</span></h3>
+          <ul class="ap">
+            <li><span lang="es">Ejemplo de fuente de ingreso con apartado propio.</span><span lang="en">An example of an income source with its own section.</span></li>
+            <li><span lang="es">Calendario de clases y alumnos.</span><span lang="en">Calendar of lessons and students.</span></li>
+            <li><span lang="es">Ingreso previsto y pendiente de cobro.</span><span lang="en">Expected income and amount still to collect.</span></li>
+          </ul>
+          <div class="movil enlinea"><div class="pant"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/platan/iphone-clases.jpg" width="1170" height="2286" alt="Pantalla de clases de Platan con datos de ejemplo"><div class="base"><i></i></div></div></div>
+        </article>
+        <article class="paso" data-pantalla="4">
+          <h3 class="ap"><span lang="es">Patrimonio</span><span lang="en">Net worth</span></h3>
+          <ul class="ap">
+            <li><span lang="es">Suma de todas las cuentas.</span><span lang="en">The sum of all accounts.</span></li>
+            <li><span lang="es">Evolución mes a mes.</span><span lang="en">Month-by-month evolution.</span></li>
+            <li><span lang="es">Cierre de mes: ingresos, gasto, inversión y ahorro.</span><span lang="en">Month close: income, spending, investment and savings.</span></li>
+          </ul>
+          <div class="movil enlinea"><div class="pant"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/platan/iphone-patrimonio-historial.jpg" width="1170" height="2286" alt="Pantalla de patrimonio de Platan con datos de ejemplo"><div class="base"><i></i></div></div></div>
+        </article>
+      </div>
+
+      <!-- Teléfono fijo: las pantallas van en una pista que se desliza con el scroll. -->
+      <div class="fijo" aria-hidden="true">
+        <div class="movil grande"><div class="pant">
+          <div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div>
+          <div class="carril"><div class="pista" style="--n:5">
+            <img src="../material/platan/iphone-inicio.jpg" width="1170" height="2286" alt="">
+            <img loading="lazy" src="../material/platan/iphone-gastos.jpg" width="1170" height="2286" alt="">
+            <img loading="lazy" src="../material/platan/iphone-ingresos.jpg" width="1170" height="2286" alt="">
+            <img loading="lazy" src="../material/platan/iphone-clases.jpg" width="1170" height="2286" alt="">
+            <img loading="lazy" src="../material/platan/iphone-patrimonio-historial.jpg" width="1170" height="2286" alt="">
+          </div></div>
+          <div class="base"><i></i></div>
+        </div></div>
+      </div>
+    </div>
+    <p class="nota"><span lang="es">Capturas del modo de muestra de la aplicación, con datos de ejemplo.</span><span lang="en">Screenshots from the app's sample mode, with example data.</span></p>
+  </section>
+
+  <section class="cierre w">
+    <p class="lema ap"><span lang="es">Todo tu dinero, a tu manera, en un solo sitio.</span><span lang="en">All your money, your way, in one place.</span></p>
+    <div class="acc ap">
+      <a class="bt p" href="https://platan.web.app" target="_blank" rel="noopener"><span lang="es">Abrir Platan</span><span lang="en">Open Platan</span></a>
+      <a class="bt" href="../#proyectos"><span lang="es">Volver a proyectos</span><span lang="en">Back to projects</span></a>
+    </div>
+  </section>
+</main>
+
+<button type="button" class="mov" id="mov"><span class="t-no"><span lang="es">Activar movimiento</span><span lang="en">Turn motion on</span></span><span class="t-si"><span lang="es">Quitar movimiento</span><span lang="en">Turn motion off</span></span></button>
+
+<script src="../js/idioma.js"></script>
+<script src="../js/aparece.js"></script>
+<script src="../js/proyecto.js"></script>
+</body>
+</html>

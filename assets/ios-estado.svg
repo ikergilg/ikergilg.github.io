@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39.4 13" fill="#f3ead8">
+  <!-- Cobertura y wifi de la barra de estado de iOS. La batería se dibuja en CSS. -->
+  <rect x="0" y="8.4" width="3.1" height="4.1" rx=".8"/>
+  <rect x="4.7" y="6.1" width="3.1" height="6.4" rx=".8"/>
+  <rect x="9.4" y="3.5" width="3.1" height="9" rx=".8"/>
+  <rect x="14.1" y=".8" width="3.1" height="11.7" rx=".8"/>
+  <g fill="none" stroke="#f3ead8" stroke-width="1.9" stroke-linecap="round">
+    <path d="M24.2 5.1a10.2 10.2 0 0 1 14.2 0"/>
+    <path d="M26.8 7.8a6.500 6.500 0 0 1 9 0"/>
+  </g>
+  <circle cx="31.3" cy="11" r="1.6"/>
+</svg>
