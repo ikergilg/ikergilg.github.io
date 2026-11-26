@@ -11,20 +11,29 @@
   --tx3:#8f897c;
   --linea:rgb(239 234 221 / .12);
 }
+ol{list-style:none}
 .cab{background:linear-gradient(rgb(18 17 15 / .94) 35%,rgb(18 17 15 / 0))}
 .bt.p:hover{background:#cdf250}
 
-/* ---------- Portada ---------- */
-h1{font-size:clamp(96px,13vw,200px);line-height:.82;letter-spacing:-.06em}
+/* ---------- Portada: el icono real de la app hace de título ---------- */
+.marca h1{line-height:0}
+.marca h1 img{width:clamp(104px,10vw,140px);height:auto;border-radius:23%;box-shadow:0 24px 50px rgb(0 0 0 / .55)}
 .lema{max-width:16em}
-.vitrina{display:flex;align-items:center;justify-content:center;perspective:1300px;min-height:min(60vh,520px)}
-.pieza{position:relative;width:clamp(200px,24vw,340px);aspect-ratio:1;border-radius:23%;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--y,0px),0);will-change:transform}
-.pieza img{width:100%;height:100%;border-radius:23%;box-shadow:0 50px 100px rgb(0 0 0 / .65),0 14px 34px rgb(0 0 0 / .5)}
-/* La luz lima del icono se derrama un poco sobre el fondo. */
-.pieza::before{content:"";position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(closest-side,rgb(189 229 52 / .2),rgb(189 229 52 / .06) 55%,rgb(189 229 52 / 0));z-index:-1;translate:10% 16%}
+
+/* ---------- Teléfono ----------
+   Las pantallas de +1 no tienen un fondo liso: arriba hay un brillo que viene de la
+   izquierda. La barra de estado y la franja inferior continúan los colores del borde
+   de cada captura (--b1, --b2 y --b3 van escritos en cada pantalla). */
+.pant{background:#141311}
+.barra{background:linear-gradient(90deg,var(--b1,#39352c),var(--b2,#1d1c18) 58%)}
+.base{background:var(--b3,#141311)}
+/* En el teléfono fijo cada pantalla lleva su propia barra y su franja, y se desliza entera. */
+.carril.entero{aspect-ratio:390 / 846}
+.hoja{flex:none;width:calc(100%/var(--n))}
+.pista .hoja img{width:100%;height:auto}
 
 /* ---------- Qué controla: el recorrido de una unidad ---------- */
-.controla{padding-top:70px;padding-bottom:110px}
+.controla{padding-top:90px;padding-bottom:60px}
 .flujo{--p:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;margin-top:70px;padding-top:44px}
 .flujo::before,.flujo::after{content:"";position:absolute;left:0;top:0;height:3px;border-radius:3px}
 .flujo::before{right:0;background:var(--linea)}
@@ -34,23 +43,11 @@ h1{font-size:clamp(96px,13vw,200px);line-height:.82;letter-spacing:-.06em}
 .flujo b{display:block;font-weight:800;font-size:clamp(28px,3.1vw,46px);line-height:1;letter-spacing:-.04em}
 .flujo li>span{display:block;color:var(--tx2);margin-top:14px;max-width:15em}
 
-/* ---------- Día a día ---------- */
-.diario{padding-bottom:40px}
-.sumas{margin-top:40px;max-width:900px}
-.sumas li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:baseline;padding:22px 0;border-top:1px solid var(--linea)}
-.sumas li:first-child{border-top:0}
-.sumas i{font-style:normal;font-weight:800;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.05em;color:var(--oro);line-height:1}
-.sumas span{font-weight:500;font-size:clamp(20px,2.1vw,30px);letter-spacing:-.025em;line-height:1.2}
-
 @media (max-width:899px){
-  .vitrina{min-height:0;padding:30px 0 10px}
-  .pieza{width:min(230px,58vw)}
-  .controla{padding-top:40px;padding-bottom:70px}
+  .controla{padding-top:50px;padding-bottom:30px}
   .flujo{grid-template-columns:1fr;gap:34px;margin-top:44px;padding:0 0 0 40px}
   .flujo::before,.flujo::after{left:7px;top:6px;width:3px;height:calc(100% - 12px)}
   .flujo::before{right:auto}
   .flujo::after{transform-origin:50% 0;transform:scaleY(var(--p))}
   .flujo li::before{left:-40px;top:8px}
 }
-
-ol{list-style:none}

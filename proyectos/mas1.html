@@ -34,7 +34,9 @@ if(m?m==='si':!matchMedia('(prefers-reduced-motion: reduce)').matches)document.d
   <section class="portada">
     <div class="w portada-w">
       <div class="texto">
-        <h1 class="ap">+1</h1>
+        <div class="marca ap">
+          <h1><img src="../material/plus1/logo-plus1-512.png" width="512" height="512" alt="+1"></h1>
+        </div>
         <p class="lema ap"><span lang="es">Inventario a medida: stock, compras y margen por unidad.</span><span lang="en">Bespoke inventory: stock, purchasing and margin per unit.</span></p>
         <dl class="ficha ap">
           <div><dt><span lang="es">Tipo</span><span lang="en">Type</span></dt><dd><span lang="es">Aplicación de inventario a medida</span><span lang="en">Bespoke inventory app</span></dd></div>
@@ -45,11 +47,70 @@ if(m?m==='si':!matchMedia('(prefers-reduced-motion: reduce)').matches)document.d
         </dl>
       </div>
 
-      <!-- El icono real de la app. js/proyecto.js lo ladea con el cursor y el scroll. -->
-      <div class="vitrina" aria-hidden="true">
-        <div class="pieza"><img src="../material/plus1/logo-plus1-512.png" width="512" height="512" alt=""></div>
+      <!-- Tres pantallas reales de la app, con datos de ejemplo. js/proyecto.js las mueve con el scroll y el cursor. -->
+      <div class="escaparate" aria-hidden="true">
+        <div class="movil lado izq"><div class="pant" style="--b1:#392c24;--b2:#1f1a16;--b3:#14100f"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img src="../material/plus1/iphone-compras.jpg" width="1170" height="2286" alt=""><div class="base"><i></i></div></div></div>
+        <div class="movil lado der"><div class="pant" style="--b1:#2d2b38;--b2:#1a191f;--b3:#131214"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img src="../material/plus1/iphone-panel-dinero.jpg" width="1170" height="2286" alt=""><div class="base"><i></i></div></div></div>
+        <div class="movil centro"><div class="pant" style="--b1:#39352c;--b2:#1d1c18;--b3:#141311"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img src="../material/plus1/iphone-ventas.jpg" width="1170" height="2286" alt=""><div class="base"><i></i></div></div></div>
       </div>
     </div>
+  </section>
+
+  <section class="recorrido w">
+    <h2 class="ap"><span lang="es">Qué hace</span><span lang="en">What it does</span></h2>
+    <div class="recorrido-w">
+      <div class="pasos">
+        <article class="paso" data-pantalla="0">
+          <h3 class="ap"><span lang="es">Ventas</span><span lang="en">Sales</span></h3>
+          <ul class="ap">
+            <li><span lang="es">Ventas del lote, con lo que falta por enviar y por cobrar.</span><span lang="en">Sales for the batch, with what is still to ship and to collect.</span></li>
+            <li><span lang="es">Cada venta, con su cliente y su canal.</span><span lang="en">Every sale, with its customer and its channel.</span></li>
+            <li><span lang="es">Apuntar una venta en pocos toques.</span><span lang="en">Log a sale in a few taps.</span></li>
+          </ul>
+          <div class="movil enlinea"><div class="pant" style="--b1:#39352c;--b2:#1d1c18;--b3:#141311"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/plus1/iphone-ventas.jpg" width="1170" height="2286" alt="Pantalla de ventas de +1 con datos de ejemplo"><div class="base"><i></i></div></div></div>
+        </article>
+        <article class="paso" data-pantalla="1">
+          <h3 class="ap"><span lang="es">Compras</span><span lang="en">Purchases</span></h3>
+          <ul class="ap">
+            <li><span lang="es">Cada compra, con su coste.</span><span lang="en">Every purchase, with its cost.</span></li>
+            <li><span lang="es">Quién la hizo y cuándo.</span><span lang="en">Who made it and when.</span></li>
+            <li><span lang="es">Agrupadas por lote.</span><span lang="en">Grouped by batch.</span></li>
+          </ul>
+          <div class="movil enlinea"><div class="pant" style="--b1:#392c24;--b2:#1f1a16;--b3:#14100f"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/plus1/iphone-compras.jpg" width="1170" height="2286" alt="Pantalla de compras de +1 con datos de ejemplo"><div class="base"><i></i></div></div></div>
+        </article>
+        <article class="paso" data-pantalla="2">
+          <h3 class="ap"><span lang="es">Clientes</span><span lang="en">Customers</span></h3>
+          <ul class="ap">
+            <li><span lang="es">Historial de compras de cada cliente.</span><span lang="en">Purchase history for each customer.</span></li>
+            <li><span lang="es">Búsqueda y filtros.</span><span lang="en">Search and filters.</span></li>
+            <li><span lang="es">Clientes habituales, marcados.</span><span lang="en">Regular customers, flagged.</span></li>
+          </ul>
+          <div class="movil enlinea"><div class="pant" style="--b1:#352a32;--b2:#1e191d;--b3:#131114"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/plus1/iphone-clientes.jpg" width="1170" height="2286" alt="Pantalla de clientes de +1 con datos de ejemplo"><div class="base"><i></i></div></div></div>
+        </article>
+        <article class="paso" data-pantalla="3">
+          <h3 class="ap"><span lang="es">Panel</span><span lang="en">Dashboard</span></h3>
+          <ul class="ap">
+            <li><span lang="es">Beneficio cobrado y pendiente.</span><span lang="en">Profit collected and pending.</span></li>
+            <li><span lang="es">Coste recuperado, ventas y rentabilidad del lote.</span><span lang="en">Cost recovered, sales and return for the batch.</span></li>
+            <li><span lang="es">Stock y margen por unidad.</span><span lang="en">Stock and margin per unit.</span></li>
+          </ul>
+          <div class="movil enlinea"><div class="pant" style="--b1:#2d2b38;--b2:#1a191f;--b3:#131214"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/plus1/iphone-panel-dinero.jpg" width="1170" height="2286" alt="Panel de +1 con datos de ejemplo"><div class="base"><i></i></div></div></div>
+        </article>
+      </div>
+
+      <!-- Teléfono fijo: las pantallas van en una pista que se desliza con el scroll. -->
+      <div class="fijo" aria-hidden="true">
+        <div class="movil grande"><div class="pant">
+          <div class="carril entero"><div class="pista" style="--n:4">
+            <div class="hoja" style="--b1:#39352c;--b2:#1d1c18;--b3:#141311"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img src="../material/plus1/iphone-ventas.jpg" width="1170" height="2286" alt=""><div class="base"><i></i></div></div>
+            <div class="hoja" style="--b1:#392c24;--b2:#1f1a16;--b3:#14100f"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/plus1/iphone-compras.jpg" width="1170" height="2286" alt=""><div class="base"><i></i></div></div>
+            <div class="hoja" style="--b1:#352a32;--b2:#1e191d;--b3:#131114"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/plus1/iphone-clientes.jpg" width="1170" height="2286" alt=""><div class="base"><i></i></div></div>
+            <div class="hoja" style="--b1:#2d2b38;--b2:#1a191f;--b3:#131214"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/plus1/iphone-panel-dinero.jpg" width="1170" height="2286" alt=""><div class="base"><i></i></div></div>
+          </div></div>
+        </div></div>
+      </div>
+    </div>
+    <p class="nota"><span lang="es">Capturas con datos de ejemplo. Los nombres de productos, canales y personas son genéricos.</span><span lang="en">Screenshots with example data. Product, channel and people names are generic.</span></p>
   </section>
 
   <section class="controla w">
@@ -61,17 +122,6 @@ if(m?m==='si':!matchMedia('(prefers-reduced-motion: reduce)').matches)document.d
       <li class="ap"><b><span lang="es">Venta</span><span lang="en">Sale</span></b><span><span lang="es">Cada venta, con su envío y su cobro.</span><span lang="en">Every sale, with its shipping and its payment.</span></span></li>
       <li class="ap"><b><span lang="es">Margen</span><span lang="en">Margin</span></b><span><span lang="es">Lo que deja cada unidad vendida.</span><span lang="en">What each sold unit leaves.</span></span></li>
     </ol>
-  </section>
-
-  <section class="diario w">
-    <h2 class="ap"><span lang="es">Día a día</span><span lang="en">Day to day</span></h2>
-    <ul class="sumas">
-      <li class="ap"><i>+1</i><span><span lang="es">Apuntar una venta en pocos toques.</span><span lang="en">Log a sale in a few taps.</span></span></li>
-      <li class="ap"><i>+1</i><span><span lang="es">Marcar envíos y cobros pendientes.</span><span lang="en">Mark pending shipments and payments.</span></span></li>
-      <li class="ap"><i>+1</i><span><span lang="es">Buscar una unidad, un cliente o un pedido.</span><span lang="en">Search for a unit, a customer or an order.</span></span></li>
-      <li class="ap"><i>+1</i><span><span lang="es">Panel con el stock y el dinero.</span><span lang="en">Dashboard with stock and money.</span></span></li>
-      <li class="ap"><i>+1</i><span><span lang="es">Bloqueo con huella.</span><span lang="en">Fingerprint lock.</span></span></li>
-    </ul>
   </section>
 
   <section class="cierre w">
