@@ -14,12 +14,6 @@
   var pieza = document.querySelector('.pieza');             // un objeto suelto (el icono de +1)
   var avances = document.querySelectorAll('[data-avance]');  // líneas que se llenan al bajar
 
-  /* Botón para activar o quitar el movimiento a mano (solo se ve si el sistema pide menos). */
-  var boton = document.getElementById('mov');
-  if (boton) boton.addEventListener('click', function () {
-    try { localStorage.setItem('movimiento', mueve ? 'no' : 'si'); } catch (e) {}
-    location.reload();
-  });
 
   /* Grosor de los teléfonos del escaparate: diez láminas apiladas hacia atrás. */
   var enAbanico = document.querySelectorAll('.escaparate .movil');

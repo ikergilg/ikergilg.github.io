@@ -14,8 +14,7 @@
 (function(){var l;try{l=localStorage.getItem('idioma')}catch(e){}
 if(l!=='es'&&l!=='en'){var n=(navigator.language||'es').slice(0,2).toLowerCase();l=(n==='es'||n==='ca'||n==='gl'||n==='eu')?'es':'en'}
 document.documentElement.lang=l;
-var m;try{m=localStorage.getItem('movimiento')}catch(e){}
-if(m?m==='si':!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mueve')})();
+document.documentElement.classList.add('mueve')})();
 </script>
 </head>
 <body>
@@ -133,7 +132,6 @@ if(m?m==='si':!matchMedia('(prefers-reduced-motion: reduce)').matches)document.d
   </section>
 </main>
 
-<button type="button" class="mov" id="mov"><span class="t-no"><span lang="es">Activar movimiento</span><span lang="en">Turn motion on</span></span><span class="t-si"><span lang="es">Quitar movimiento</span><span lang="en">Turn motion off</span></span></button>
 
 <script src="../js/idioma.js"></script>
 <script src="../js/aparece.js"></script>

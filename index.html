@@ -13,8 +13,7 @@
 (function(){var l;try{l=localStorage.getItem('idioma')}catch(e){}
 if(l!=='es'&&l!=='en'){var n=(navigator.language||'es').slice(0,2).toLowerCase();l=(n==='es'||n==='ca'||n==='gl'||n==='eu')?'es':'en'}
 document.documentElement.lang=l;
-var m;try{m=localStorage.getItem('movimiento')}catch(e){}
-if(m?m==='si':!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mueve')})();
+document.documentElement.classList.add('mueve')})();
 </script>
 </head>
 <body>
@@ -59,8 +58,8 @@ if(m?m==='si':!matchMedia('(prefers-reduced-motion: reduce)').matches)document.d
             </div>
           </figure>
           <div class="texto">
-            <p class="rol entra" style="--i:1">Iker Gil García</p>
-            <h1 class="titular entra" style="--i:2" data-alto="5"><span lang="es">Ingeniero de<br> la Energía.</span><span lang="en">Energy<br> Engineer.</span></h1>
+            <h1 class="titular entra" style="--i:1" data-alto="5">Iker Gil.</h1>
+            <p class="rol entra" style="--i:2"><span lang="es">Ingeniero de la Energía</span><span lang="en">Energy Engineer</span></p>
             <p class="sub entra" style="--i:3"><span lang="es">Fotovoltaica, almacenamiento y datos de consumo. Herramientas propias en Python y SQL.</span><span lang="en">Solar, storage and consumption data. In-house tools in Python and SQL.</span></p>
             <div class="acc entra" style="--i:4">
               <a class="bt p" data-alto="7" lang="es" href="material/CV-Iker-Gil-ES.pdf" target="_blank" rel="noopener">CV</a>
@@ -191,7 +190,6 @@ if(m?m==='si':!matchMedia('(prefers-reduced-motion: reduce)').matches)document.d
     <span lang="es">Barcelona, 41,39° N, 21 de junio. Calculada, una muestra cada 15 min.</span>
     <span lang="en">Barcelona, 41.39° N, 21 June. Computed, one sample every 15 min.</span>
   </div>
-  <button type="button" class="mov" id="mov"><span class="t-no"><span lang="es">Activar movimiento</span><span lang="en">Turn motion on</span></span><span class="t-si"><span lang="es">Quitar movimiento</span><span lang="en">Turn motion off</span></span></button>
   <div class="reg-g" aria-hidden="true">
     <div class="barras" id="barras"></div>
     <div class="ejes"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>

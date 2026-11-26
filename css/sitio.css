@@ -110,10 +110,10 @@ html.gl-sin-banda .suelo{display:none}
 .jornada{height:185vh;margin-top:-76px}
 .escena{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:182px}
 .portada{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4.4vw,64px);align-items:center;width:100%;max-width:920px;margin:0 auto}
-.rol{font-family:var(--mono);font-size:13px;color:var(--tx2);margin-bottom:14px}
-.titular{position:relative;font-weight:600;font-size:clamp(38px,min(5.2vw,8.6vh),76px);line-height:.98;letter-spacing:-.04em}
+.titular{position:relative;font-weight:600;font-size:clamp(56px,min(7.6vw,12.5vh),112px);line-height:.94;letter-spacing:-.045em}
+.rol{font-weight:500;font-size:clamp(21px,2.1vw,30px);line-height:1.1;letter-spacing:-.02em;color:var(--tx);margin-top:16px}
 .texto{position:relative;z-index:1}
-.sub{font-size:clamp(17px,1.4vw,20px);color:var(--tx2);max-width:25em;margin-top:20px}
+.sub{font-size:clamp(17px,1.4vw,20px);color:var(--tx2);max-width:25em;margin-top:12px}
 .acc{display:flex;gap:10px;margin-top:36px;flex-wrap:wrap}
 .portada .acc{margin-top:26px}
 .bt{position:relative;height:48px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;font-size:16px;font-weight:500;background:#0c1226;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .14);transition:background .2s,box-shadow .2s}
@@ -200,12 +200,6 @@ html.con-ap .ap.fin{transition:none}
 .fila .obj:nth-child(3),.hito:nth-child(3),.lista div:nth-child(3){--d:2}
 .fila .obj:nth-child(4),.hito:nth-child(4),.lista div:nth-child(4){--d:3}
 
-/* Botón de movimiento: solo aparece si el sistema pide menos movimiento. */
-.mov{display:none;grid-column:1;justify-self:start;pointer-events:auto;font-family:var(--mono);font-size:11.5px;color:var(--tx);background:#0a0e1d;padding:8px 13px;border-radius:999px;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .16);transition:color .2s,box-shadow .2s}
-.mov:hover{box-shadow:inset 0 0 0 1px rgb(255 255 255 / .4)}
-html.mueve .mov .t-no,html:not(.mueve) .mov .t-si{display:none}
-@media (prefers-reduced-motion:reduce){.mov{display:inline-flex}}
-
 /* La entrada la anima js/sol.js cuadro a cuadro: si el script no corre, todo queda visible. */
 html:not(.mueve) *{transition:none!important}
 
@@ -232,10 +226,9 @@ html:not(.mueve) *{transition:none!important}
   .escena{padding-bottom:132px}
   .portada{grid-template-columns:1fr;gap:14px}
   .foto{height:auto;width:100px}
-  .rol{margin-bottom:8px}
-  .titular{font-size:clamp(26px,8vw,34px)}
-  .titular br{display:none}
-  .sub{font-size:16px;margin-top:10px}
+  .titular{font-size:clamp(44px,14vw,60px)}
+  .rol{font-size:19px;margin-top:8px}
+  .sub{font-size:16px;margin-top:8px}
   .acc,.portada .acc{margin-top:16px;gap:6px}
   .bt{height:42px;padding:0 14px;font-size:15px}
   .ficha{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;padding:70px 0 90px;font-size:16px}
@@ -256,9 +249,8 @@ html:not(.mueve) *{transition:none!important}
   .registro{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;padding:0 var(--margen) 12px;font-size:10.5px}
   .suelo,#luz2{height:176px}
   .reg-t{display:none}
-  .mov{grid-column:1 / -1;grid-row:1}
-  .reg-g{grid-column:1;grid-row:2}
-  .reg-n{grid-column:2;grid-row:2;min-width:0}
+  .reg-g{grid-column:1}
+  .reg-n{grid-column:2;min-width:0}
   .barras{height:48px;gap:1px}
   .reg-n b{font-size:20px}
   .reg-n #r-kwh{display:none}
@@ -272,6 +264,3 @@ html:not(.mueve) *{transition:none!important}
 .obj:has(a):hover .tile{translate:0 -6px}
 .obj:has(a):hover .ver{translate:6px 0}
 
-/* Sin movimiento, el botón para activarlo tiene que verse: es lo único que anima la página. */
-html:not(.mueve) .mov{background:var(--luz);color:#17130a;font-size:13px;padding:11px 18px;box-shadow:none}
-html:not(.mueve) .mov:hover{background:#fff;box-shadow:none}

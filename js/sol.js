@@ -16,7 +16,7 @@
   var DIA = 172;                // 21 de junio
   var HORA_INICIO = 7.0;        // hora solar al empezar la jornada
   var HORA_FIN = 21.0;          // hora solar al terminarla (noche cerrada)
-  var HORA_FIJA = 10.5;         // estado quieto si se pide menos movimiento
+  var HORA_FIJA = 10.5;         // estado quieto de respaldo
 
   var G = Math.PI / 180;
   var fi = LATITUD * G;
@@ -51,7 +51,7 @@
   }
 
   var raiz = document.documentElement;
-  var quieto = !raiz.classList.contains('mueve');        // lo decide el <head>: sistema o botón
+  var quieto = !raiz.classList.contains('mueve');        // el <head> pone siempre "mueve"; quieto queda como respaldo
   function todos(sel) { return document.querySelectorAll(sel); }
   var elJornada = document.querySelector('.jornada');
   var elFoto = document.querySelector('.foto');
@@ -306,10 +306,4 @@
   }
   document.addEventListener('idioma', function () { ultimoMinuto = -1; horaPintada = -99; if (quieto) fija(HORA_FIJA); });
 
-  /* Botón para activar o quitar el movimiento a mano. */
-  var boton = document.getElementById('mov');
-  if (boton) boton.addEventListener('click', function () {
-    try { localStorage.setItem('movimiento', quieto ? 'si' : 'no'); } catch (e) {}
-    location.reload();
-  });
 })();
