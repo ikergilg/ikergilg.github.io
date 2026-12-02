@@ -96,10 +96,11 @@ h1 i{font-style:normal;color:var(--oro)}
 .escaparate .izq{transform:translate3d(calc(-50% - var(--sep,150px)),calc(-46% + var(--y,0px)),-80px) rotateY(calc(24deg + var(--ry,0deg))) rotateX(var(--rx,0deg))}
 .escaparate .der{transform:translate3d(calc(-50% + var(--sep,150px)),calc(-46% + var(--y,0px)),-80px) rotateY(calc(-24deg + var(--ry,0deg))) rotateX(var(--rx,0deg))}
 
-/* ---------- Anuncio: un vídeo por idioma; el oculto se para al cambiar (js/proyecto.js) ---------- */
+/* ---------- Anuncio: un vídeo por idioma y formato (16:9 ancho, 4:5 en móvil); el que se oculta se para (js/proyecto.js) ---------- */
 .anuncio{padding-top:40px;padding-bottom:40px}
 .video{margin-top:30px;border-radius:24px;overflow:hidden;background:#f3f3f5;box-shadow:0 40px 80px rgb(0 0 0 / .45)}
 .video video{display:block;width:100%;height:auto;aspect-ratio:16 / 9}
+.video .estrecho{display:none;aspect-ratio:4 / 5}
 
 /* ---------- Recorrido: el teléfono se queda fijo y cambia de pantalla ---------- */
 .recorrido{padding-top:60px;padding-bottom:40px}
@@ -149,5 +150,7 @@ html:not(.mueve) *{transition:none!important}
   .cierre{padding-top:80px;padding-bottom:100px}
   .anuncio{padding-top:20px}
   .video{margin-top:20px;border-radius:14px}
+  .video .ancho{display:none}
+  .video .estrecho{display:block}
 }
 

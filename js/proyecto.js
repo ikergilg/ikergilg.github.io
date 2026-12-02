@@ -26,11 +26,14 @@
     }
   }
 
-  /* Anuncio: al cambiar de idioma, el vídeo que se oculta deja de sonar. */
-  document.addEventListener('idioma', function (ev) {
-    var videos = document.querySelectorAll('video[lang]');
-    for (var v = 0; v < videos.length; v++) if (videos[v].lang !== ev.detail && !videos[v].paused) videos[v].pause();
-  });
+  /* Anuncio: al cambiar de idioma o de ancho, el vídeo que se oculta deja de sonar. */
+  function paraOcultos() {
+    var videos = document.querySelectorAll('.video video');
+    for (var v = 0; v < videos.length; v++) if (!videos[v].offsetWidth && !videos[v].paused) videos[v].pause();
+  }
+  document.addEventListener('idioma', paraOcultos);
+  var estrechoVideo = window.matchMedia('(max-width: 899px)');
+  if (estrechoVideo.addEventListener) estrechoVideo.addEventListener('change', paraOcultos);
 
   function suave(v, a, b) { var t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); }
 
