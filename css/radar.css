@@ -1,0 +1,76 @@
+/* Página de Energy Tender Radar. Parte de la hoja común de las páginas de proyecto
+   (platan.css) y toma la marca de la demo: casi negro azulado y verde lima. */
+
+:root{
+  --fondo:#0a0f13;
+  --sup:#10171c;
+  --oro:#a8e063;            /* acento: el verde de la demo */
+  --tinta:#0c1408;
+  --tx:#e7eeec;
+  --tx2:#b3c0bd;
+  --tx3:#7f8f8c;
+  --linea:rgb(226 240 236 / .1);
+}
+ol{list-style:none}
+.cab{background:linear-gradient(rgb(10 15 19 / .94) 35%,rgb(10 15 19 / 0))}
+.bt.p:hover{background:#bcec7f}
+.volver:hover{color:var(--oro)}
+
+/* ---------- Portada ---------- */
+.portada{min-height:0;padding:130px 0 40px;flex-direction:column;align-items:stretch;gap:40px}
+.portada-w{grid-template-columns:minmax(0,1fr)}
+.marca .logo{width:88px;height:88px;border-radius:22px}
+.marca h1{font-size:clamp(48px,6.6vw,104px);line-height:.92;max-width:12em}
+.lema{max-width:21em}
+.ficha{max-width:40em}
+
+/* Captura grande de la demo, con el borde de una ventana. */
+.captura{margin-top:20px;border-radius:20px;overflow:hidden;background:var(--sup);box-shadow:inset 0 0 0 1px var(--linea),0 40px 80px rgb(0 0 0 / .5)}
+.captura img{width:100%}
+.pie-img{color:var(--tx3);font-size:14px;margin-top:12px}
+
+/* ---------- La idea: dos pasos ---------- */
+.idea{padding-top:100px;padding-bottom:20px}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.dos li{padding:30px;border-radius:22px;background:var(--sup);box-shadow:inset 0 0 0 1px var(--linea)}
+.dos .n{font-family:"Geist",system-ui,sans-serif;font-weight:700;font-size:15px;color:var(--oro)}
+.dos b{display:block;font-weight:700;font-size:clamp(24px,2.2vw,32px);line-height:1.1;letter-spacing:-.03em;margin-top:14px}
+.dos span{display:block;color:var(--tx2);margin-top:12px}
+.idea .fin{margin-top:24px;color:var(--tx2);max-width:34em}
+
+/* ---------- Leer el pliego ---------- */
+.pliego{padding-top:100px;padding-bottom:20px}
+.pliego-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:40px}
+.pasos-pl{counter-reset:p}
+.pasos-pl li{counter-increment:p;position:relative;padding:18px 0 18px 46px;border-top:1px solid var(--linea);color:var(--tx2)}
+.pasos-pl li:first-child{border-top:0}
+.pasos-pl li::before{content:counter(p);position:absolute;left:0;top:18px;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--oro);color:var(--oro);font-size:14px;font-weight:700;display:grid;place-items:center}
+.pasos-pl b{color:var(--tx);font-weight:600}
+.pliego .captura{margin-top:0}
+
+/* ---------- Cifras del examen ---------- */
+.examen{padding-top:100px;padding-bottom:20px}
+.examen .intro{color:var(--tx2);max-width:34em;margin-top:18px}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.cifra{padding:28px 30px;border-radius:22px;background:var(--sup);box-shadow:inset 0 0 0 1px var(--linea)}
+.cifra small{display:block;color:var(--tx3);font-size:15px}
+.cifra strong{display:block;font-weight:800;font-size:clamp(48px,5vw,72px);line-height:1;letter-spacing:-.05em;margin-top:14px;color:var(--oro)}
+.cifra span{display:block;color:var(--tx2);margin-top:12px;font-size:16px}
+.examen .nota{max-width:46em;margin-top:22px}
+
+/* ---------- Herramientas ---------- */
+.pila{padding-top:90px;padding-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chips li{height:44px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;background:var(--sup);box-shadow:inset 0 0 0 1px var(--linea);font-weight:500;font-size:16px}
+.chips li small{color:var(--tx3);font-size:14px;margin-left:8px}
+
+@media (max-width:899px){
+  .portada{padding:96px 0 20px}
+  .marca .logo{width:64px;height:64px;border-radius:16px}
+  .captura{border-radius:12px}
+  .idea,.pliego,.examen{padding-top:60px}
+  .pila{padding-top:50px}
+  .dos,.cifras,.pliego-w{grid-template-columns:1fr;gap:16px}
+  .pliego-w{gap:30px}
+  .dos li,.cifra{padding:24px}
+}

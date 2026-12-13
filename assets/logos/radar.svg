@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Energy Tender Radar">
+  <!-- Energy Tender Radar: tres ondas de radar abiertas a la derecha forman la «E»; el núcleo y la barra son su trazo central. -->
+  <rect width="512" height="512" rx="112" fill="#0f171d"/>
+  <g fill="none" stroke="#a8e063" stroke-width="32" stroke-linecap="round">
+    <path d="M362.8 138.2 A176 176 0 1 0 362.8 373.8"/>
+    <path d="M319.7 177.0 A118 118 0 1 0 319.7 335.0"/>
+    <path d="M273.5 209.9 A62 62 0 1 0 273.5 302.1"/>
+    <path d="M232 256H408"/>
+  </g>
+  <circle cx="232" cy="256" r="30" fill="#a8e063"/>
+</svg>

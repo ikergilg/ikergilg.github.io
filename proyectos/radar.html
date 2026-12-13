@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es" data-titulo-es="Energy Tender Radar · Iker Gil García" data-titulo-en="Energy Tender Radar · Iker Gil García">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy Tender Radar · Iker Gil García</title>
+<meta name="description" content="Energy Tender Radar: licitaciones públicas de energía de la UE y de España. Una IA extrae los hechos y el código puntúa cada licitación para un perfil de empresa.">
+<meta name="theme-color" content="#0a0f13">
+<link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/platan.css">
+<link rel="stylesheet" href="../css/radar.css">
+<script>
+/* Idioma y movimiento antes de pintar, para que no parpadee. */
+(function(){var l;try{l=localStorage.getItem('idioma')}catch(e){}
+if(l!=='es'&&l!=='en'){var n=(navigator.language||'es').slice(0,2).toLowerCase();l=(n==='es'||n==='ca'||n==='gl'||n==='eu')?'es':'en'}
+document.documentElement.lang=l;
+document.documentElement.classList.add('mueve')})();
+</script>
+</head>
+<body>
+
+<a class="salto" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="cab"><div class="cab-w">
+  <a class="volver" href="../#proyectos"><span aria-hidden="true">←</span> Iker Gil García</a>
+  <div class="idi" role="group" aria-label="Idioma / Language">
+    <button type="button" data-idioma="es">ES</button>
+    <button type="button" data-idioma="en">EN</button>
+  </div>
+</div></header>
+
+<main id="contenido">
+  <section class="portada">
+    <div class="w portada-w">
+      <div class="texto">
+        <div class="marca ap">
+          <img class="logo" src="../assets/logos/radar.svg" width="512" height="512" alt="">
+          <h1>Energy Tender Radar</h1>
+        </div>
+        <p class="lema ap"><span lang="es">¿Qué licitaciones públicas de energía merecen una oferta de tu empresa?</span><span lang="en">Which public energy tenders are worth a bid for your company?</span></p>
+        <dl class="ficha ap">
+          <div><dt><span lang="es">Tipo</span><span lang="en">Type</span></dt><dd><span lang="es">Pipeline de datos con IA y una web de consulta</span><span lang="en">Data pipeline with an LLM and a web viewer</span></dd></div>
+          <div><dt><span lang="es">Fuentes</span><span lang="en">Sources</span></dt><dd><span lang="es">TED (Unión Europea) y PLACSP (España)</span><span lang="en">TED (European Union) and PLACSP (Spain)</span></dd></div>
+          <div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">En uso. Demo pública que se actualiza cada día</span><span lang="en">In use. Public demo, updated daily</span></dd></div>
+          <div><dt><span lang="es">Código</span><span lang="en">Code</span></dt><dd><span lang="es">Abierto, licencia AGPL v3</span><span lang="en">Open source, AGPL v3 licence</span></dd></div>
+        </dl>
+        <div class="acc ap">
+          <a class="bt p" href="https://ikergilg.github.io/energy-tender-radar/" target="_blank" rel="noopener"><span lang="es">Ver demo</span><span lang="en">See the demo</span></a>
+          <a class="bt" href="https://github.com/ikergilg/energy-tender-radar" target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="w">
+      <figure class="ap">
+        <div class="captura"><img src="../material/radar/dashboard.jpg" width="1456" height="822" alt="Demo del radar para un perfil de EPC fotovoltaico: cada punto es una licitación, y cuanto más cerca del centro, mejor encaja"></div>
+        <figcaption class="pie-img"><span lang="es">El radar para un EPC fotovoltaico: cada punto es una licitación. Cuanto más cerca del centro, mejor encaja.</span><span lang="en">The radar for a solar EPC: each dot is a tender. The closer to the centre, the better the fit.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="idea w">
+    <h2 class="ap"><span lang="es">La IA extrae, el código decide</span><span lang="en">The LLM extracts, the code decides</span></h2>
+    <ol class="dos">
+      <li class="ap"><span class="n">1</span><b><span lang="es">La IA extrae hechos de listas cerradas</span><span lang="en">The LLM extracts facts from closed lists</span></b><span lang="es">Qué tecnología es (11 valores) y qué se compra (6 valores). Un hecho es correcto o no lo es, así que se puede medir.</span><span lang="en">Which technology it is (11 values) and what is being bought (6 values). A fact is right or wrong, so it can be measured.</span></li>
+      <li class="ap"><span class="n">2</span><b><span lang="es">El código calcula el score</span><span lang="en">Code computes the score</span></b><span lang="es">De 0 a 100 para un perfil de empresa. Cada punto tiene un motivo visible y un test.</span><span lang="en">From 0 to 100 for a company profile. Every point has a visible reason and a test.</span></li>
+    </ol>
+    <p class="fin ap"><span lang="es">Cambiar de perfil reordena todas las licitaciones sin volver a llamar a la IA. En la demo, cada empresa crea su perfil y el score se calcula en su navegador.</span><span lang="en">Changing the profile re-ranks every tender without calling the LLM again. In the demo, each company builds its profile and the score runs in its browser.</span></p>
+  </section>
+
+  <section class="pliego w">
+    <h2 class="ap"><span lang="es">Lee el pliego</span><span lang="en">It reads the specification</span></h2>
+    <div class="pliego-w">
+      <ol class="pasos-pl ap">
+        <li><span lang="es"><b>El código elige los párrafos</b> de solvencia, clasificación y visita.</span><span lang="en"><b>Code picks the paragraphs</b> on solvency, classification and site visits.</span></li>
+        <li><span lang="es"><b>La IA devuelve cada dato</b> con la frase del pliego que lo dice.</span><span lang="en"><b>The LLM returns each fact</b> with the sentence that says it.</span></li>
+        <li><span lang="es"><b>El código busca esa frase en el PDF.</b> Si no está, el dato se tira.</span><span lang="en"><b>Code looks for that sentence in the PDF.</b> If it is not there, the fact is dropped.</span></li>
+        <li><span lang="es"><b>La ficha enseña el dato</b> con su frase, su página y el enlace al PDF.</span><span lang="en"><b>The tender sheet shows the fact</b> with its sentence, its page and a link to the PDF.</span></li>
+      </ol>
+      <figure class="ap">
+        <div class="captura"><img loading="lazy" src="../material/radar/pliego.jpg" width="780" height="750" alt="Ficha de una licitación real: el volumen de negocio exigido y las habilitaciones de empresa instaladora, cada dato con su frase y su página"></div>
+        <figcaption class="pie-img"><span lang="es">Una licitación real de PLACSP: cada dato lleva su frase y su página.</span><span lang="en">A real PLACSP tender: each fact comes with its sentence and its page.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="examen w">
+    <h2 class="ap"><span lang="es">Medido, no supuesto</span><span lang="en">Measured, not assumed</span></h2>
+    <p class="intro ap"><span lang="es">Un examen con 60 licitaciones que la IA no había visto. Al lado, una regla sin IA que solo mira el código CPV.</span><span lang="en">An exam with 60 tenders the LLM had never seen. Next to it, a rule without an LLM that only looks at the CPV code.</span></p>
+    <div class="cifras">
+      <div class="cifra ap"><small><span lang="es">Tecnología correcta</span><span lang="en">Correct technology</span></small><strong>97 %</strong><span lang="es">Regla CPV: 77 %</span><span lang="en">CPV rule: 77 %</span></div>
+      <div class="cifra ap"><small><span lang="es">Alcance correcto</span><span lang="en">Correct scope</span></small><strong>98 %</strong><span lang="es">Regla CPV: 84 %</span><span lang="en">CPV rule: 84 %</span></div>
+      <div class="cifra ap"><small><span lang="es">Datos de pliegos incorrectos</span><span lang="en">Wrong facts from specifications</span></small><strong>0</strong><span lang="es">De 9 datos, en 5 pliegos reales revisados a mano</span><span lang="en">Out of 9 facts, in 5 real specifications checked by hand</span></div>
+    </div>
+    <p class="nota ap"><span lang="es">Muestras pequeñas: dan una idea, no una garantía. El examen también encontró un fallo del score (contratos muy pequeños marcados como «encaja»), y el score se cambió.</span><span lang="en">Small samples: they give an idea, not a guarantee. The exam also found a flaw in the score (very small contracts marked as a fit), and the score was changed.</span></p>
+  </section>
+
+  <section class="pila w">
+    <h2 class="ap"><span lang="es">Herramientas</span><span lang="en">Tools</span></h2>
+    <ul class="chips ap">
+      <li>Python</li>
+      <li>SQLite</li>
+      <li>Groq <small>gpt-oss-120b</small></li>
+      <li>pytest</li>
+      <li>GitHub Actions <small lang="es">cada día</small><small lang="en">daily</small></li>
+      <li>JavaScript <small lang="es">web sin servidor</small><small lang="en">serverless web</small></li>
+      <li>Docker</li>
+      <li>Power BI <small>CSV</small></li>
+    </ul>
+  </section>
+
+  <section class="cierre w">
+    <p class="lema ap"><span lang="es">La IA propone. El código comprueba.</span><span lang="en">The LLM proposes. The code checks.</span></p>
+    <div class="acc ap">
+      <a class="bt p" href="https://ikergilg.github.io/energy-tender-radar/" target="_blank" rel="noopener"><span lang="es">Ver demo</span><span lang="en">See the demo</span></a>
+      <a class="bt" href="https://github.com/ikergilg/energy-tender-radar" target="_blank" rel="noopener"><span lang="es">Código</span><span lang="en">Code</span></a>
+      <a class="bt" href="../#proyectos"><span lang="es">Volver a proyectos</span><span lang="en">Back to projects</span></a>
+    </div>
+  </section>
+</main>
+
+<script src="../js/idioma.js"></script>
+<script src="../js/aparece.js"></script>
+</body>
+</html>

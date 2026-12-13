@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- Pontet (10/12/2026): el panot sobre grafito. Lo genera en PNG scripts/iconos.cjs -->
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#2a2526"/><stop offset="1" stop-color="#141112"/></linearGradient>
+    <path id="p" d="M51 51 L51 35 A12 12 0 0 0 39 23 L35 23 A12 12 0 0 0 23 35 L23 39 A12 12 0 0 0 35 51 Z" fill="none" stroke-width="8.5" stroke-linejoin="round"/>
+  </defs>
+  <rect width="108" height="108" fill="url(#f)"/>
+  <use href="#p" stroke="#f2eeec"/>
+  <use href="#p" stroke="#b4304f" transform="rotate(90 54 54)"/>
+  <use href="#p" stroke="#f2eeec" transform="rotate(180 54 54)"/>
+  <use href="#p" stroke="#b4304f" transform="rotate(270 54 54)"/>
+  <circle cx="54" cy="54" r="8" fill="#201c1d"/>
+</svg>
