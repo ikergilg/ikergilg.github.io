@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es" data-titulo-es="+1 · Ventas, stock y cuentas" data-titulo-en="+1 · Sales, stock and accounts">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>+1 · Ventas, stock y cuentas</title>
+<meta name="description" content="+1: ventas, stock y cuentas de dos socios en una app.">
+<meta name="theme-color" content="#12110f">
+<link rel="canonical" href="https://ikergilg.github.io/mas1/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ikergilg.github.io/mas1/">
+<meta property="og:title" content="+1">
+<meta property="og:description" content="Ventas, stock y cuentas de dos socios en una app.">
+<meta property="og:image" content="https://ikergilg.github.io/material/plus1/compartir.png">
+<link rel="icon" href="../material/plus1/icono.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="mas1.css">
+<script>
+/* Idioma y movimiento antes de pintar, para que no parpadee. */
+(function(){var l;try{l=localStorage.getItem('idioma')}catch(e){}
+if(l!=='es'&&l!=='en'){var n=(navigator.language||'es').slice(0,2).toLowerCase();l=(n==='es'||n==='ca'||n==='gl'||n==='eu')?'es':'en'}
+document.documentElement.lang=l;
+document.documentElement.classList.add('mueve')})();
+</script>
+</head>
+<body>
+
+<a class="salto" href="#app"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+
+<header class="cab w">
+  <a class="volver" href="../"><span aria-hidden="true">←</span> Portfolio</a>
+  <div class="idi" role="group" aria-label="Idioma / Language">
+    <button type="button" data-idioma="es">ES</button>
+    <button type="button" data-idioma="en">EN</button>
+  </div>
+</header>
+
+<main>
+  <section class="portada w">
+    <div class="texto">
+      <img class="glifo" src="../material/plus1/mas1.svg" width="84" height="72" alt="+1">
+      <h1><span lang="es">Apunta una venta en segundos.</span><span lang="en">Log a sale in seconds.</span></h1>
+      <p><span lang="es">Ventas, stock y cuentas de dos socios en una app.</span><span lang="en">Sales, stock and accounts for two partners in one app.</span></p>
+      <div class="acc">
+        <a class="bt p" href="#app"><span lang="es">Ver la app</span><span lang="en">See the app</span></a>
+        <a class="bt" href="../proyectos/mas1.html"><span lang="es">Ficha del proyecto</span><span lang="en">Project page</span></a>
+      </div>
+    </div>
+    <div class="duo">
+      <div class="movil atras"><img src="../material/plus1/ventas.webp" width="1170" height="2286" alt="Lista de ventas" data-en="Sales list"></div>
+      <div class="movil delante"><img src="../material/plus1/venta.webp" width="1170" height="2286" alt="Una venta a medio apuntar: cliente, canal, entrega y productos" data-en="A sale being logged: customer, channel, delivery and products"></div>
+    </div>
+  </section>
+
+  <!-- VÍDEO: cuando estén material/plus1/video/mas1.mp4 y poster.webp, quita <template> y </template>. -->
+  <template>
+  <section class="cine w ap">
+    <video controls playsinline preload="none" width="1920" height="1080" poster="../material/plus1/video/poster.webp" src="../material/plus1/video/mas1.mp4"></video>
+  </section>
+  </template>
+
+  <section class="tique w" id="app">
+    <div class="texto ap">
+      <h2><span lang="es">Cada venta deja su tique.</span><span lang="en">Every sale leaves a receipt.</span></h2>
+      <p><span lang="es">El envío y el cobro se marcan ahí mismo.</span><span lang="en">Shipping and payment are marked right there.</span></p>
+    </div>
+    <!-- El tique sale de la ranura al llegar a la pantalla. -->
+    <div class="ranura ap"><img loading="lazy" src="../material/plus1/recorte-tique.webp" width="1052" height="1750" alt="Tique con dos productos, cliente, canal, entrega, cobro y un total de 24 €" data-en="Receipt with two products, customer, channel, delivery, payment and a €24 total"></div>
+  </section>
+
+  <section class="stock w">
+    <h2 class="ap"><span lang="es">El stock, al día.</span><span lang="en">Stock, up to date.</span></h2>
+    <p class="ap"><span lang="es">Cuánto queda de cada producto y quién lo tiene.</span><span lang="en">How much is left of each product, and who holds it.</span></p>
+    <img class="ap" loading="lazy" src="../material/plus1/recorte-stock.webp" width="1090" height="990" alt="Tabla de stock: unidades de cada producto por socio y en total" data-en="Stock table: units of each product per partner and in total">
+  </section>
+
+  <section class="cuentas"><div class="w">
+    <img class="ap" loading="lazy" src="../material/plus1/recorte-cuentas.webp" width="1090" height="590" alt="El Socio B paga 136,25 € al Socio A, con un botón para saldar" data-en="Partner B pays partner A €136.25, with a button to settle">
+    <div class="texto ap">
+      <h2><span lang="es">Quién paga a quién.</span><span lang="en">Who pays whom.</span></h2>
+      <p><span lang="es">La cuenta entre los dos está siempre hecha. Se salda desde la app.</span><span lang="en">The balance between both is always worked out. Settle it from the app.</span></p>
+    </div>
+  </div></section>
+
+  <section class="pareja w">
+    <figure class="ap">
+      <div class="movil"><img loading="lazy" src="../material/plus1/compras.webp" width="1170" height="2286" alt="Pantalla de compras" data-en="Purchases screen"></div>
+      <figcaption><h2><span lang="es">Compras</span><span lang="en">Purchases</span></h2><p><span lang="es">Cada pedido, con el día que llega.</span><span lang="en">Every order, with its arrival day.</span></p></figcaption>
+    </figure>
+    <figure class="ap">
+      <div class="movil"><img loading="lazy" src="../material/plus1/clientes.webp" width="1170" height="2286" alt="Pantalla de clientes" data-en="Customers screen"></div>
+      <figcaption><h2><span lang="es">Clientes</span><span lang="en">Customers</span></h2><p><span lang="es">Qué ha comprado cada uno y qué busca.</span><span lang="en">What each one bought and what they want.</span></p></figcaption>
+    </figure>
+  </section>
+
+  <section class="cierre w ap">
+    <h2><span lang="es">Hecha a medida para dos socios.</span><span lang="en">Made to measure for two partners.</span></h2>
+    <p><span lang="es">La usan a diario. El acceso es privado.</span><span lang="en">They use it every day. Access is private.</span></p>
+    <a class="bt" href="../"><span lang="es">Volver al portfolio</span><span lang="en">Back to the portfolio</span></a>
+  </section>
+</main>
+
+<footer class="pie w">
+  <span>© 2026 Iker Gil García</span>
+  <span lang="es">Pantallas de la app con datos inventados.</span><span lang="en">Screens from the app, in Spanish, with made-up data.</span>
+</footer>
+
+<script>
+/* Los textos alternativos cambian con el idioma (js/idioma.js avisa). */
+document.addEventListener('idioma',function(e){
+  document.querySelectorAll('img[data-en]').forEach(function(i){
+    if(!i.dataset.es)i.dataset.es=i.alt;
+    i.alt=i.dataset[e.detail];
+  });
+});
+</script>
+<script src="../js/idioma.js"></script>
+<script src="../js/aparece.js"></script>
+</body>
+</html>

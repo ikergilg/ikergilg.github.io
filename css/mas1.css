@@ -1,32 +1,32 @@
 /* Página de +1. Parte de la hoja común de las páginas de proyecto (platan.css)
-   y cambia la marca: negro cálido, crema y el verde lima del icono. */
+   y cambia la marca: los colores de la app, negro cálido, blanco hueso y lima. */
 
 :root{
   --fondo:#12110f;
   --sup:#1c1b18;
-  --oro:#bde534;            /* acento: el lima que ilumina el icono */
+  --oro:#d1fe17;            /* acento: el lima de la app */
   --tinta:#161b06;
-  --tx:#efeadd;
+  --tx:#f3efe7;
   --tx2:#c4beb0;
   --tx3:#8f897c;
-  --linea:rgb(239 234 221 / .12);
+  --linea:rgb(243 239 231 / .12);
 }
 ol{list-style:none}
 .cab{background:linear-gradient(rgb(18 17 15 / .94) 35%,rgb(18 17 15 / 0))}
-.bt.p:hover{background:#cdf250}
+.bt.p:hover{background:#dcff52}
 
-/* ---------- Portada: el icono real de la app hace de título ---------- */
+/* ---------- Portada: el +1 de la app hace de título ---------- */
 .marca h1{line-height:0}
-.marca h1 img{width:clamp(104px,10vw,140px);height:auto;border-radius:23%;box-shadow:0 24px 50px rgb(0 0 0 / .55)}
+.marca h1 img{width:clamp(112px,11vw,156px);height:auto}
+.video{background:#1c1b18}
 .lema{max-width:16em}
 
 /* ---------- Teléfono ----------
-   Las pantallas de +1 no tienen un fondo liso: arriba hay un brillo que viene de la
-   izquierda. La barra de estado y la franja inferior continúan los colores del borde
-   de cada captura (--b1, --b2 y --b3 van escritos en cada pantalla). */
-.pant{background:#141311}
-.barra{background:linear-gradient(90deg,var(--b1,#39352c),var(--b2,#1d1c18) 58%)}
-.base{background:var(--b3,#141311)}
+   La app tiene un fondo liso: la barra de estado y la franja inferior lo continúan.
+   El tique (.papel) acaba en papel claro, y su franja también. */
+.pant,.barra,.base{background:#12110f}
+.papel .base{background:linear-gradient(#f2f0e8,#f2f0e8) 50% 0 / 89.8% 100% no-repeat #12110f}
+.papel .base i{background:#12110f}
 /* En el teléfono fijo cada pantalla lleva su propia barra y su franja, y se desliza entera. */
 .carril.entero{aspect-ratio:390 / 846}
 .hoja{flex:none;width:calc(100%/var(--n))}
