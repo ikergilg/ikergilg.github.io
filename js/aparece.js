@@ -25,5 +25,14 @@
     });
   }, { rootMargin: '0px 0px -16% 0px', threshold: 0.05 });
 
-  for (var i = 0; i < bloques.length; i++) ojo.observe(bloques[i]);
+  /* La portada de cada ficha entra al abrir, quepa entera o no: si no, en una pantalla baja
+     el botón principal no se veía hasta bajar. */
+  function entra(el) {
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('visto'); }); });
+    setTimeout(function () { el.classList.add('fin'); }, 1900);
+  }
+  for (var i = 0; i < bloques.length; i++) {
+    if (bloques[i].closest('.portada')) entra(bloques[i]);
+    else ojo.observe(bloques[i]);
+  }
 })();

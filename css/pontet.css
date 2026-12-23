@@ -25,7 +25,7 @@ body{font-family:"Host Grotesk",system-ui,sans-serif}
 .marca .logo{width:76px;height:76px;border-radius:0}
 .marca h1{font-weight:800;letter-spacing:-.055em}
 .marca h1 b{font-weight:800;color:var(--oro)}
-.lema{max-width:13em}
+.lema{max-width:16em;text-wrap:balance}
 .solo{display:flex;justify-content:center;align-items:center}
 
 /* Marco oficial de Apple (iPhone 18 Pro, negro), igual que en pontet.app: sin giro ni recorte.
@@ -42,7 +42,8 @@ body{font-family:"Host Grotesk",system-ui,sans-serif}
 .problema p.grande b{font-weight:600;color:var(--tx)}
 
 /* ---------- Qué hace: texto a la izquierda; a la derecha, el móvil fijo cambia de vídeo ---------- */
-.parte p{margin-top:22px;max-width:24em;font-size:clamp(18px,1.5vw,21px);color:var(--tx2)}
+.paso h3{text-wrap:balance}
+.paso p{margin-top:18px;line-height:1.4;text-wrap:pretty;max-width:24em;font-size:clamp(18px,1.5vw,21px);color:var(--tx2)}
 .fijo .tel{--a:min(300px,36vh)}
 .fijo .pantalla video{opacity:0;transition:opacity .6s var(--suave)}
 .fijo .pantalla video.vista{opacity:1}

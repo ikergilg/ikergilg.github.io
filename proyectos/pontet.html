@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pontet · Iker Gil García</title>
-<meta name="description" content="Pontet: app de ahorro con un entrenador IA. Te hace un plan para tu meta, te dice cuánto puedes gastar cada día y te avisa si te desvías.">
+<meta name="description" content="Pontet: app de ahorro con un entrenador IA. Te dice cada día cuánto puedes gastar para llegar a tu meta y te avisa si te desvías.">
 <meta name="theme-color" content="#0e0c0d">
 <link rel="preload" href="../assets/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/platan.css">
-<link rel="stylesheet" href="../css/pontet.css">
+<link rel="stylesheet" href="../css/pontet.css?v=2">
 <script>
 /* Idioma y movimiento antes de pintar, para que no parpadee. */
 (function(){var l;try{l=localStorage.getItem('idioma')}catch(e){}
@@ -37,7 +37,7 @@ document.documentElement.classList.add('mueve')})();
           <img class="logo" src="../material/pontet/emblema.svg" width="512" height="512" alt="">
           <h1>pont<b>et</b></h1>
         </div>
-        <p class="lema ap"><span lang="es">Ahorra para lo que quieres. Pontet te hace el plan.</span><span lang="en">Save for what you want. Pontet makes the plan.</span></p>
+        <p class="lema ap"><span lang="es">Te dice cada día cuánto puedes gastar para llegar a tu meta.</span><span lang="en">It tells you every day how much you can spend to reach your goal.</span></p>
         <dl class="ficha ap">
           <div><dt><span lang="es">Tipo</span><span lang="en">Type</span></dt><dd><span lang="es">App de ahorro con un entrenador IA</span><span lang="en">Savings app with an AI coach</span></dd></div>
           <div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">En marcha en la web. Android, en camino</span><span lang="en">Live on the web. Android on the way</span></dd></div>
@@ -50,7 +50,7 @@ document.documentElement.classList.add('mueve')})();
       </div>
 
       <div class="solo" aria-hidden="true">
-        <div class="tel"><div class="pantalla"><video autoplay src="../material/pontet/plan.mp4" poster="../material/pontet/plan.webp" muted loop playsinline preload="none"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
+        <div class="tel"><div class="pantalla"><video autoplay src="../material/pontet/plan.mp4?v=2" poster="../material/pontet/plan.webp?v=2" muted loop playsinline preload="none"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
       </div>
     </div>
   </section>
@@ -65,40 +65,40 @@ document.documentElement.classList.add('mueve')})();
     <div class="recorrido-w">
       <div class="pasos">
         <article class="paso" data-video="0">
-          <h3 class="ap"><span lang="es">Cuánto apartar. Cuánto gastar.</span><span lang="en">How much to save. How much to spend.</span></h3>
-          <p class="ap"><span lang="es">Con tu meta y lo que cobras, Pontet saca dos cifras: lo que apartas cada mes y lo que puedes gastar cada día.</span><span lang="en">From your goal and your income, Pontet works out two numbers: what you set aside each month and what you can spend each day.</span></p>
-          <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/plan.mp4" poster="../material/pontet/plan.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
+          <h3 class="ap"><span lang="es">Cuánto ahorrar. Cuánto gastar.</span><span lang="en">How much to save. How much to spend.</span></h3>
+          <p class="ap"><span lang="es">Con tu meta y lo que cobras, Pontet saca dos cifras: lo que ahorras cada mes y lo que puedes gastar cada día.</span><span lang="en">From your goal and your income, Pontet works out two numbers: what you set aside each month and what you can spend each day.</span></p>
+          <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/plan.mp4?v=2" poster="../material/pontet/plan.webp?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
         </article>
         <article class="paso" data-video="1">
           <h3 class="ap"><span lang="es">Te avisa si te desvías.</span><span lang="en">It warns you if you drift.</span></h3>
           <p class="ap"><span lang="es">Si una semana gastas de más, Pontet te dice cuánto y cómo compensarlo sin mover tu meta.</span><span lang="en">If you overspend one week, Pontet tells you by how much and how to make up for it without moving your goal.</span></p>
-          <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/aviso.mp4" poster="../material/pontet/aviso.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
+          <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/aviso.mp4?v=2" poster="../material/pontet/aviso.webp?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
         </article>
         <article class="paso" data-video="2">
           <h3 class="ap"><span lang="es">Cada mes, un repaso.</span><span lang="en">A review every month.</span></h3>
-          <p class="ap"><span lang="es">Lo que has apartado, lo que has gastado y lo cerca que está tu meta.</span><span lang="en">What you set aside, what you spent and how close your goal is.</span></p>
-          <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/repaso.mp4" poster="../material/pontet/repaso.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
+          <p class="ap"><span lang="es">Lo que has ahorrado, lo que has gastado y lo cerca que está tu meta.</span><span lang="en">What you set aside, what you spent and how close your goal is.</span></p>
+          <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/repaso.mp4?v=2" poster="../material/pontet/repaso.webp?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
         </article>
         <article class="paso" data-video="3">
           <h3 class="ap"><span lang="es">Pregúntale lo que quieras.</span><span lang="en">Ask it anything.</span></h3>
-          <p class="ap"><span lang="es">«¿Puedo gastar 40 € en un concierto?» Pontet contesta con tus cifras y lo apunta por ti.</span><span lang="en">“Can I spend 40 € on a concert?” Pontet answers with your numbers and logs it for you.</span></p>
-          <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/chat.mp4" poster="../material/pontet/chat.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
+          <p class="ap"><span lang="es">«¿Me puedo permitir un concierto de 40&nbsp;€?» Pontet contesta con tus cifras y lo apunta por ti.</span><span lang="en">“Can I afford a 40 € concert?” Pontet answers with your numbers and logs it for you.</span></p>
+          <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/chat.mp4?v=2" poster="../material/pontet/chat.webp?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
         </article>
         <article class="paso" data-video="4">
           <h3 class="ap"><span lang="es">Y cuando llegas, lo celebras.</span><span lang="en">And when you get there, you celebrate.</span></h3>
           <p class="ap"><span lang="es">El día que llegas a la cifra, Pontet te lo enseña así. Luego eliges la siguiente meta.</span><span lang="en">The day you reach the amount, Pontet shows you this. Then you pick your next goal.</span></p>
-          <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/meta.mp4" poster="../material/pontet/meta.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
+          <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/meta.mp4?v=2" poster="../material/pontet/meta.webp?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
         </article>
       </div>
 
       <!-- Móvil fijo: un vídeo por bloque; js/pontet.js enseña el del bloque que se lee. -->
       <div class="fijo" aria-hidden="true">
         <div class="tel"><div class="pantalla">
-          <video class="vista" src="../material/pontet/plan.mp4" poster="../material/pontet/plan.webp" muted loop playsinline preload="none"></video>
-          <video src="../material/pontet/aviso.mp4" poster="../material/pontet/aviso.webp" muted loop playsinline preload="none"></video>
-          <video src="../material/pontet/repaso.mp4" poster="../material/pontet/repaso.webp" muted loop playsinline preload="none"></video>
-          <video src="../material/pontet/chat.mp4" poster="../material/pontet/chat.webp" muted loop playsinline preload="none"></video>
-          <video src="../material/pontet/meta.mp4" poster="../material/pontet/meta.webp" muted loop playsinline preload="none"></video>
+          <video class="vista" src="../material/pontet/plan.mp4?v=2" poster="../material/pontet/plan.webp?v=2" muted loop playsinline preload="none"></video>
+          <video src="../material/pontet/aviso.mp4?v=2" poster="../material/pontet/aviso.webp?v=2" muted loop playsinline preload="none"></video>
+          <video src="../material/pontet/repaso.mp4?v=2" poster="../material/pontet/repaso.webp?v=2" muted loop playsinline preload="none"></video>
+          <video src="../material/pontet/chat.mp4?v=2" poster="../material/pontet/chat.webp?v=2" muted loop playsinline preload="none"></video>
+          <video src="../material/pontet/meta.mp4?v=2" poster="../material/pontet/meta.webp?v=2" muted loop playsinline preload="none"></video>
         </div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
       </div>
     </div>
