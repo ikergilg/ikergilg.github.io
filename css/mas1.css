@@ -21,6 +21,25 @@ ol{list-style:none}
 .video{background:#1c1b18}
 .lema{max-width:16em}
 
+/* ---------- Vídeo ---------- */
+.anuncio{padding-top:80px}
+.anuncio h2{text-wrap:balance}
+.entrada{margin-top:18px;font-size:clamp(18px,1.5vw,21px);color:var(--tx2);max-width:40em;text-wrap:pretty}
+
+/* ---------- Marco oficial de Apple ----------
+   iPhone 18 Pro negro, el mismo de Pontet, en lugar del dibujado de platan.css. De frente: sin giros ni canto. */
+.movil{--s:calc(var(--a)*.8933);aspect-ratio:1350 / 2760;padding:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 40px 50px rgb(0 0 0 / .5))}
+.movil::before{display:none}
+.movil::after{top:0;right:0;width:100%;height:100%;z-index:2;border-radius:0;background:url("../material/pontet/iphone-18-pro.webp") center / 100% 100% no-repeat;pointer-events:none}
+.pant{position:absolute;left:5.3333%;top:2.5%;width:89.3333%;height:95%;border-radius:15.5% / 7.2%}
+.barra i{display:none}
+.lomo{display:none}
+.escaparate{perspective:none}
+.escaparate .movil{transform-style:flat}
+.escaparate .centro{transform:translate(-50%,calc(-50% + var(--y,0px)));z-index:1}
+.escaparate .izq{transform:translate(calc(-50% - var(--sep,150px)),calc(-46% + var(--y,0px)))}
+.escaparate .der{transform:translate(calc(-50% + var(--sep,150px)),calc(-46% + var(--y,0px)))}
+
 /* ---------- Teléfono ----------
    La app tiene un fondo liso: la barra de estado y la franja inferior lo continúan.
    El tique (.papel) acaba en papel claro, y su franja también. */

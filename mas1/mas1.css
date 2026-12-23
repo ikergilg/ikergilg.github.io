@@ -50,24 +50,33 @@ h1+p,h2+p{margin-top:18px}
 .bt.p{background:var(--lima);color:var(--fondo)}
 .bt.p:hover{background:#dcff52}
 
-/* Teléfono: un marco liso, sin parecerse a ninguna marca */
-.movil{border-radius:44px;padding:9px;background:#060606;box-shadow:0 0 0 1.5px #3b3833,0 40px 80px rgb(0 0 0 / .5)}
-.movil img{border-radius:35px;width:100%}
+/* Teléfono: marco oficial de Apple (iPhone 18 Pro, negro), el mismo de la ficha de Pontet. De frente y sin recortar.
+   La captura va entre la barra de estado y la franja de abajo, que siguen el fondo de la app. Medidas en cqw: ancho de la pantalla. */
+.movil{position:relative;width:100%;aspect-ratio:1350 / 2760;filter:drop-shadow(0 40px 50px rgb(0 0 0 / .5))}
+.movil::after{content:"";position:absolute;inset:0;z-index:1;background:url("../material/pontet/iphone-18-pro.webp") center / 100% 100% no-repeat;pointer-events:none}
+.pant{position:absolute;left:5.3333%;top:2.5%;width:89.3333%;height:95%;border-radius:15.5% / 7.2%;overflow:hidden;background:var(--fondo);container-type:inline-size}
+.pant img{width:100%}
+.barra{height:14cqw;display:flex;align-items:center;justify-content:space-between;padding:2.2cqw 7.8cqw 0 12.8cqw;font-size:4.45cqw;letter-spacing:-.01em;line-height:1}
+.barra b{font-weight:600}
+.barra u{display:flex;align-items:center;gap:1.4cqw;text-decoration:none}
+.barra u::before{content:"";width:10.05cqw;height:3.18cqw;background:url("../assets/ios-estado.svg") center / contain no-repeat}
+.barra em{font-style:normal;width:6.9cqw;height:3.34cqw;border-radius:.98cqw;background:linear-gradient(90deg,var(--texto) 86%,rgb(243 239 231 / .42) 86%);color:var(--fondo);font-size:2.92cqw;font-weight:700;line-height:3.38cqw;text-align:center}
+.base i{position:absolute;left:50%;bottom:2.1cqw;width:34.4cqw;height:1.28cqw;translate:-50% 0;border-radius:99px;background:var(--texto)}
 
 /* Portada */
 .portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:calc(100dvh - 72px);padding-block:24px 64px}
 .glifo{width:76px;margin-bottom:34px}
-.duo{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;max-width:540px;width:100%;margin-left:auto}
-.duo .movil{grid-row:1}
-.atras{grid-column:1 / span 7;translate:0 -5%}
-.atras img{opacity:.6}
-.delante{grid-column:6 / -1;z-index:1;translate:0 4%}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;max-width:580px;width:100%;margin-left:auto}
+.atras{translate:0 -4%}
+.delante{translate:0 4%}
 .mueve .delante{animation:sube 1s var(--suave) both}
 .mueve .atras{animation:sube 1s .12s var(--suave) both}
 @keyframes sube{from{opacity:0;transform:translateY(50px)}}
 
-/* Vídeo */
-.cine{padding-block:40px 80px}
+/* Vídeo: su título arriba y el vídeo a todo el ancho */
+.cine{padding-block:100px 60px;scroll-margin-top:0}
+.cine .texto{margin-bottom:40px}
+.cine h2+p{margin-top:14px}
 .cine video{width:100%;aspect-ratio:16 / 9;border-radius:16px;background:var(--sup)}
 
 /* Tique */
@@ -93,7 +102,6 @@ h1+p,h2+p{margin-top:18px}
 /* Cierre y pie */
 .cierre{padding-block:90px 130px}
 .cierre h2{max-width:13em}
-.cierre .bt{margin-top:32px}
 .pie{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-block:28px;font-size:15px;color:var(--tenue)}
 
 /* Aparición al bajar (la activa js/aparece.js) */
@@ -108,10 +116,9 @@ html.con-ap .ranura.visto img{transform:none}
   body{font-size:18px}
   .portada{grid-template-columns:1fr;gap:52px;min-height:0;padding-block:28px 70px}
   .glifo{width:62px;margin-bottom:26px}
-  .duo{margin-inline:auto;max-width:440px}
-  .movil{border-radius:32px;padding:6px}
-  .movil img{border-radius:26px}
-  .cine{padding-block:0 40px}
+  .duo{margin-inline:auto;max-width:440px;gap:14px}
+  .cine{padding-block:60px 20px}
+  .cine .texto{margin-bottom:28px}
   .tique{grid-template-columns:1fr;gap:40px;padding-block:60px}
   .ranura{max-width:430px;width:100%;margin-inline:auto}
   .stock{padding-block:50px 80px;justify-items:start;text-align:left}

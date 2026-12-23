@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://ikergilg.github.io/material/plus1/compartir.png">
 <link rel="icon" href="../material/plus1/icono.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="mas1.css">
+<link rel="stylesheet" href="mas1.css?v=2">
 <script>
 /* Idioma y movimiento antes de pintar, para que no parpadee. */
 (function(){var l;try{l=localStorage.getItem('idioma')}catch(e){}
@@ -43,17 +43,13 @@ document.documentElement.classList.add('mueve')})();
       <p><span lang="es">Ventas, stock y cuentas de dos socios en una app.</span><span lang="en">Sales, stock and accounts for two partners in one app.</span></p>
       <div class="acc">
         <a class="bt p" href="#app"><span lang="es">Ver la app</span><span lang="en">See the app</span></a>
-        <a class="bt" href="../proyectos/mas1.html"><span lang="es">Ficha del proyecto</span><span lang="en">Project page</span></a>
+        <a class="bt" href="#video"><span lang="es">Ver el vídeo</span><span lang="en">Watch the video</span></a>
       </div>
     </div>
     <div class="duo">
-      <div class="movil atras"><img src="../material/plus1/ventas.webp" width="1170" height="2286" alt="Lista de ventas" data-en="Sales list"></div>
-      <div class="movil delante"><img src="../material/plus1/venta.webp" width="1170" height="2286" alt="Una venta a medio apuntar: cliente, canal, entrega y productos" data-en="A sale being logged: customer, channel, delivery and products"></div>
+      <div class="movil atras"><div class="pant"><div class="barra" aria-hidden="true"><b>9:41</b><u><em>86</em></u></div><img src="../material/plus1/ventas.webp" width="1170" height="2286" alt="Lista de ventas" data-en="Sales list"><div class="base" aria-hidden="true"><i></i></div></div></div>
+      <div class="movil delante"><div class="pant"><div class="barra" aria-hidden="true"><b>9:41</b><u><em>86</em></u></div><img src="../material/plus1/venta.webp" width="1170" height="2286" alt="Una venta a medio apuntar: cliente, canal, entrega y productos" data-en="A sale being logged: customer, channel, delivery and products"><div class="base" aria-hidden="true"><i></i></div></div></div>
     </div>
-  </section>
-
-  <section class="cine w ap">
-    <video controls playsinline preload="none" width="1920" height="1080" poster="../material/plus1/video/poster.webp" src="../material/plus1/video/mas1.mp4?v=3"></video>
   </section>
 
   <section class="tique w" id="app">
@@ -81,19 +77,30 @@ document.documentElement.classList.add('mueve')})();
 
   <section class="pareja w">
     <figure class="ap">
-      <div class="movil"><img loading="lazy" src="../material/plus1/compras.webp" width="1170" height="2286" alt="Pantalla de compras" data-en="Purchases screen"></div>
+      <div class="movil"><div class="pant"><div class="barra" aria-hidden="true"><b>9:41</b><u><em>86</em></u></div><img loading="lazy" src="../material/plus1/compras.webp" width="1170" height="2286" alt="Pantalla de compras" data-en="Purchases screen"><div class="base" aria-hidden="true"><i></i></div></div></div>
       <figcaption><h2><span lang="es">Compras</span><span lang="en">Purchases</span></h2><p><span lang="es">Cada pedido, con el día que llega.</span><span lang="en">Every order, with its arrival day.</span></p></figcaption>
     </figure>
     <figure class="ap">
-      <div class="movil"><img loading="lazy" src="../material/plus1/clientes.webp" width="1170" height="2286" alt="Pantalla de clientes" data-en="Customers screen"></div>
+      <div class="movil"><div class="pant"><div class="barra" aria-hidden="true"><b>9:41</b><u><em>86</em></u></div><img loading="lazy" src="../material/plus1/clientes.webp" width="1170" height="2286" alt="Pantalla de clientes" data-en="Customers screen"><div class="base" aria-hidden="true"><i></i></div></div></div>
       <figcaption><h2><span lang="es">Clientes</span><span lang="en">Customers</span></h2><p><span lang="es">Qué ha comprado cada uno y qué busca.</span><span lang="en">What each one bought and what they want.</span></p></figcaption>
     </figure>
+  </section>
+
+  <section class="cine w" id="video">
+    <div class="texto ap">
+      <h2><span lang="es">Una venta, de principio a fin.</span><span lang="en">One sale, start to finish.</span></h2>
+      <p><span lang="es">En 30 segundos: se apunta, se cobra y las cuentas quedan en paz.</span><span lang="en">In 30 seconds: log it, get paid, settle up.</span></p>
+    </div>
+    <video class="ap" controls playsinline preload="none" width="1920" height="1080" poster="../material/plus1/video/poster.webp?v=4" src="../material/plus1/video/mas1.mp4?v=4"></video>
   </section>
 
   <section class="cierre w ap">
     <h2><span lang="es">Hecha a medida para dos socios.</span><span lang="en">Made to measure for two partners.</span></h2>
     <p><span lang="es">La usan a diario. El acceso es privado.</span><span lang="en">They use it every day. Access is private.</span></p>
-    <a class="bt" href="../"><span lang="es">Volver al portfolio</span><span lang="en">Back to the portfolio</span></a>
+    <div class="acc">
+      <a class="bt" href="../proyectos/mas1.html"><span lang="es">Ficha del proyecto</span><span lang="en">Project page</span></a>
+      <a class="bt" href="../"><span lang="es">Volver al portfolio</span><span lang="en">Back to the portfolio</span></a>
+    </div>
   </section>
 </main>
 
