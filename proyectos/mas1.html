@@ -9,7 +9,7 @@
 <link rel="icon" href="../material/plus1/icono.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/platan.css">
-<link rel="stylesheet" href="../css/mas1.css?v=2">
+<link rel="stylesheet" href="../css/mas1.css?v=3">
 <script>
 /* Idioma y movimiento antes de pintar, para que no parpadee. */
 (function(){var l;try{l=localStorage.getItem('idioma')}catch(e){}
@@ -73,12 +73,12 @@ document.documentElement.classList.add('mueve')})();
           <div class="movil enlinea"><div class="pant"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/plus1/venta.webp" width="1170" height="2286" alt="Pantalla para apuntar una venta en +1, con datos de ejemplo"><div class="base"><i></i></div></div></div>
         </article>
         <article class="paso" data-pantalla="1">
-          <h3 class="ap"><span lang="es">Tique</span><span lang="en">Receipt</span></h3>
+          <h3 class="ap"><span lang="es">Ticket</span><span lang="en">Receipt</span></h3>
           <ul class="ap">
-            <li><span lang="es">Cada venta queda como un tique.</span><span lang="en">Every sale becomes a receipt.</span></li>
+            <li><span lang="es">Cada venta queda como un ticket.</span><span lang="en">Every sale becomes a receipt.</span></li>
             <li><span lang="es">Enviado y cobrado se marcan ahí mismo.</span><span lang="en">Shipped and paid are marked right there.</span></li>
           </ul>
-          <div class="movil enlinea"><div class="pant papel"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/plus1/tique.webp" width="1170" height="2286" alt="Tique de una venta en +1, con datos de ejemplo"><div class="base"><i></i></div></div></div>
+          <div class="movil enlinea"><div class="pant papel"><div class="barra"><b>9:41</b><i></i><u><em>86</em></u></div><img loading="lazy" src="../material/plus1/tique.webp" width="1170" height="2286" alt="Ticket de una venta en +1, con datos de ejemplo"><div class="base"><i></i></div></div></div>
         </article>
         <article class="paso" data-pantalla="2">
           <h3 class="ap"><span lang="es">Compras</span><span lang="en">Purchases</span></h3>
@@ -137,6 +137,16 @@ document.documentElement.classList.add('mueve')})();
       <li class="ap"><b><span lang="es">Venta</span><span lang="en">Sale</span></b><span><span lang="es">Cada venta, con su envío y su cobro.</span><span lang="en">Every sale, with its shipping and its payment.</span></span></li>
       <li class="ap"><b><span lang="es">Margen</span><span lang="en">Margin</span></b><span><span lang="es">Lo que deja cada unidad vendida.</span><span lang="en">What each sold unit leaves.</span></span></li>
     </ol>
+  </section>
+
+  <section class="hice w">
+    <h2 class="ap"><span lang="es">Qué hice</span><span lang="en">What I did</span></h2>
+    <ul class="tareas">
+      <li class="ap"><b><span lang="es">De la hoja de cálculo a la app</span><span lang="en">From spreadsheet to app</span></b><span lang="es">Todo se llevaba en una hoja de Google. La app lee y escribe en esa misma hoja, así que no hubo que migrar nada.</span><span lang="en">Everything lived in a Google Sheet. The app reads and writes that same sheet, so there was nothing to migrate.</span></li>
+      <li class="ap"><b><span lang="es">Ayuda a decidir la venta</span><span lang="en">It helps decide the sale</span></b><span lang="es">Propone qué unidad sale primero y a qué precio, y nunca una que ya esté vendida.</span><span lang="en">It suggests which unit goes out first and at what price, and never one already sold.</span></li>
+      <li class="ap"><b><span lang="es">Cuentas exactas al céntimo</span><span lang="en">Accounts exact to the cent</span></b><span lang="es">Reparte el coste de cada compra entre sus productos y calcula el margen y lo que se debe cada socio.</span><span lang="en">It splits the cost of each purchase across its products, then works out the margin and what each partner owes.</span></li>
+      <li class="ap"><b><span lang="es">Dos personas a la vez</span><span lang="en">Two people at once</span></b><span lang="es">Los guardados van en cola para que ninguno pise al otro, y la pantalla responde al momento.</span><span lang="en">Saves go into a queue so nobody overwrites anybody, and the screen responds straight away.</span></li>
+    </ul>
   </section>
 
   <section class="cierre w">

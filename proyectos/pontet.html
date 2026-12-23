@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0e0c0d">
 <link rel="preload" href="../assets/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/platan.css">
-<link rel="stylesheet" href="../css/pontet.css?v=2">
+<link rel="stylesheet" href="../css/pontet.css?v=3">
 <script>
 /* Idioma y movimiento antes de pintar, para que no parpadee. */
 (function(){var l;try{l=localStorage.getItem('idioma')}catch(e){}
@@ -40,9 +40,9 @@ document.documentElement.classList.add('mueve')})();
         <p class="lema ap"><span lang="es">Te dice cada día cuánto puedes gastar para llegar a tu meta.</span><span lang="en">It tells you every day how much you can spend to reach your goal.</span></p>
         <dl class="ficha ap">
           <div><dt><span lang="es">Tipo</span><span lang="en">Type</span></dt><dd><span lang="es">App de ahorro con un entrenador IA</span><span lang="en">Savings app with an AI coach</span></dd></div>
-          <div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">En marcha en la web. Android, en camino</span><span lang="en">Live on the web. Android on the way</span></dd></div>
+          <div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">En marcha en la web. Android, en pruebas</span><span lang="en">Live on the web. Android in testing</span></dd></div>
           <div><dt><span lang="es">Para quién</span><span lang="en">For</span></dt><dd><span lang="es">Quien ahorra para una meta, cobre como cobre</span><span lang="en">Anyone saving for a goal, however they get paid</span></dd></div>
-          <div><dt><span lang="es">Datos</span><span lang="en">Data</span></dt><dd><span lang="es">Sin conectar el banco</span><span lang="en">No bank connection</span></dd></div>
+          <div><dt><span lang="es">Mi papel</span><span lang="en">My role</span></dt><dd><span lang="es">Producto, diseño, desarrollo y lanzamiento</span><span lang="en">Product, design, development and launch</span></dd></div>
         </dl>
         <div class="acc ap">
           <a class="bt p" href="https://pontet.app" target="_blank" rel="noopener"><span lang="es">Ver producto</span><span lang="en">See the product</span></a>
@@ -75,19 +75,19 @@ document.documentElement.classList.add('mueve')})();
           <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/aviso.mp4?v=2" poster="../material/pontet/aviso.webp?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
         </article>
         <article class="paso" data-video="2">
+          <h3 class="ap"><span lang="es">Sube el extracto y ya está apuntado.</span><span lang="en">Upload the statement and it is all logged.</span></h3>
+          <p class="ap"><span lang="es">Un PDF del banco, una captura o la foto de un ticket. Pontet saca cada compra, reconoce el comercio y le pone su categoría.</span><span lang="en">A bank PDF, a screenshot or a photo of a receipt. Pontet pulls out each purchase, recognises the shop and sets its category.</span></p>
+          <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/extracto.mp4?v=1" poster="../material/pontet/extracto.webp?v=1" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
+        </article>
+        <article class="paso" data-video="3">
           <h3 class="ap"><span lang="es">Cada mes, un repaso.</span><span lang="en">A review every month.</span></h3>
           <p class="ap"><span lang="es">Lo que has ahorrado, lo que has gastado y lo cerca que está tu meta.</span><span lang="en">What you set aside, what you spent and how close your goal is.</span></p>
           <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/repaso.mp4?v=2" poster="../material/pontet/repaso.webp?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
         </article>
-        <article class="paso" data-video="3">
+        <article class="paso" data-video="4">
           <h3 class="ap"><span lang="es">Pregúntale lo que quieras.</span><span lang="en">Ask it anything.</span></h3>
           <p class="ap"><span lang="es">«¿Me puedo permitir un concierto de 40&nbsp;€?» Pontet contesta con tus cifras y lo apunta por ti.</span><span lang="en">“Can I afford a 40 € concert?” Pontet answers with your numbers and logs it for you.</span></p>
           <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/chat.mp4?v=2" poster="../material/pontet/chat.webp?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
-        </article>
-        <article class="paso" data-video="4">
-          <h3 class="ap"><span lang="es">Y cuando llegas, lo celebras.</span><span lang="en">And when you get there, you celebrate.</span></h3>
-          <p class="ap"><span lang="es">El día que llegas a la cifra, Pontet te lo enseña así. Luego eliges la siguiente meta.</span><span lang="en">The day you reach the amount, Pontet shows you this. Then you pick your next goal.</span></p>
-          <div class="tel enlinea"><div class="pantalla"><video src="../material/pontet/meta.mp4?v=2" poster="../material/pontet/meta.webp?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
         </article>
       </div>
 
@@ -96,9 +96,9 @@ document.documentElement.classList.add('mueve')})();
         <div class="tel"><div class="pantalla">
           <video class="vista" src="../material/pontet/plan.mp4?v=2" poster="../material/pontet/plan.webp?v=2" muted loop playsinline preload="none"></video>
           <video src="../material/pontet/aviso.mp4?v=2" poster="../material/pontet/aviso.webp?v=2" muted loop playsinline preload="none"></video>
+          <video src="../material/pontet/extracto.mp4?v=1" poster="../material/pontet/extracto.webp?v=1" muted loop playsinline preload="none"></video>
           <video src="../material/pontet/repaso.mp4?v=2" poster="../material/pontet/repaso.webp?v=2" muted loop playsinline preload="none"></video>
           <video src="../material/pontet/chat.mp4?v=2" poster="../material/pontet/chat.webp?v=2" muted loop playsinline preload="none"></video>
-          <video src="../material/pontet/meta.mp4?v=2" poster="../material/pontet/meta.webp?v=2" muted loop playsinline preload="none"></video>
         </div><img class="marco" src="../material/pontet/iphone-18-pro.webp" alt=""></div>
       </div>
     </div>
@@ -108,10 +108,12 @@ document.documentElement.classList.add('mueve')})();
   <section class="hice w">
     <h2 class="ap"><span lang="es">Qué hice</span><span lang="en">What I did</span></h2>
     <ul class="tareas">
-      <li class="ap"><b><span lang="es">Todo el producto</span><span lang="en">The whole product</span></b><span lang="es">De la idea a la app publicada: pantallas, textos, marca y web.</span><span lang="en">From the idea to the published app: screens, copy, brand and website.</span></li>
-      <li class="ap"><b><span lang="es">El código calcula, la IA explica</span><span lang="en">Code calculates, the AI explains</span></b><span lang="es">El plan, el gasto del día y el aviso salen de cuentas fijas. La IA contesta en el chat con esas cifras.</span><span lang="en">The plan, the daily budget and the warning come from fixed rules. The AI answers in the chat with those numbers.</span></li>
-      <li class="ap"><b><span lang="es">Sin conectar el banco</span><span lang="en">No bank connection</span></b><span lang="es">Los gastos se apuntan a mano o se leen de una foto o una captura.</span><span lang="en">Spending is logged by hand or read from a photo or a screenshot.</span></li>
-      <li class="ap"><b><span lang="es">Web y Android</span><span lang="en">Web and Android</span></b><span lang="es">Una sola base de código: la web en pontet.app y la app de Android para Google Play.</span><span lang="en">One codebase: the web app at pontet.app and the Android app for Google Play.</span></li>
+      <li class="ap"><b><span lang="es">Del problema al producto</span><span lang="en">From problem to product</span></b><span lang="es">Definí a quién ayuda, qué decisión resuelve y qué se queda fuera. Toda la app sale de una pregunta: cuánto puedes gastar hoy.</span><span lang="en">I defined who it helps, which decision it solves and what stays out. The whole app comes from one question: how much you can spend today.</span></li>
+      <li class="ap"><b><span lang="es">Un modelo financiero propio</span><span lang="en">A financial model of its own</span></b><span lang="es">Une sueldos, ingresos irregulares, gastos fijos, deudas y fechas de cobro en un presupuesto diario. Si algo cambia, el plan se rehace.</span><span lang="en">It turns salaries, irregular income, fixed costs, debts and paydays into a daily budget. When something changes, the plan is rebuilt.</span></li>
+      <li class="ap"><b><span lang="es">Una IA con límites</span><span lang="en">AI within limits</span></b><span lang="es">Las cifras las calcula el código, no la IA. El chat explica con tus datos, y nada se apunta sin que lo confirmes.</span><span lang="en">The code works out the numbers, not the AI. The chat explains them with your data, and nothing is logged until you confirm it.</span></li>
+      <li class="ap"><b><span lang="es">Privacidad desde el diseño</span><span lang="en">Privacy by design</span></b><span lang="es">Los extractos y los tickets se leen dentro del propio dispositivo. Cada cuenta solo accede a sus datos, y hay pruebas que lo comprueban.</span><span lang="en">Statements and receipts are read on the device itself. Each account can only reach its own data, and there are tests that check it.</span></li>
+      <li class="ap"><b><span lang="es">Marca y sistema de diseño</span><span lang="en">Brand and design system</span></b><span lang="es">Nombre, logo, tono y todas las pantallas, en claro y oscuro, del móvil más estrecho al ordenador.</span><span lang="en">Name, logo, tone of voice and every screen, in light and dark, from the narrowest phone to desktop.</span></li>
+      <li class="ap"><b><span lang="es">Calidad y lanzamiento</span><span lang="en">Quality and launch</span></b><span lang="es">Más de 3.900 pruebas automáticas antes de cada versión. En marcha en tres idiomas, con web propia y app de Android en pruebas.</span><span lang="en">Over 3,900 automated tests before each release. Live in three languages, with its own website and an Android app in testing.</span></li>
     </ul>
   </section>
 

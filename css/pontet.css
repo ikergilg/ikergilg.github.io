@@ -54,7 +54,7 @@ body{font-family:"Host Grotesk",system-ui,sans-serif}
 .tareas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:36px}
 .tareas li{padding:24px 0;border-top:1px solid var(--linea)}
 .tareas b{display:block;font-weight:700;font-size:clamp(21px,1.8vw,25px);letter-spacing:-.02em}
-.tareas span{display:block;color:var(--tx2);margin-top:8px;max-width:26em}
+.tareas span{display:block;color:var(--tx2);margin-top:8px;max-width:26em} .tareas b span{color:var(--tx);margin-top:0;max-width:none}
 
 /* ---------- Herramientas ---------- */
 .pila{padding-top:70px;padding-bottom:20px}
