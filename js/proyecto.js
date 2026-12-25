@@ -111,9 +111,9 @@
 
     if (escaparate) {
       var bajado = Math.min(1, window.scrollY / (window.innerHeight * 0.9));   // 0 arriba, 1 al salir la portada
-      var base = estrecho.matches ? 104 : 150;
+      var angosto = estrecho.matches, base = angosto ? escaparate.clientWidth * 0.28 : 150;   // 0.28: el mismo reparto que css/platan.css
       var valores = [
-        (base * (0.35 + 0.65 * e) + bajado * 46).toFixed(1) + 'px',            // separación de los laterales
+        (base * (0.35 + 0.65 * e) + (angosto ? 0 : bajado * 46)).toFixed(1) + 'px',   // separación de los laterales; en el móvil no crece al bajar: se saldrían
         ((1 - e) * 70 - bajado * 50).toFixed(1) + 'px',                        // subida
         (cursor[0] * 7).toFixed(2) + 'deg',                                    // giro hacia el cursor
         (-cursor[1] * 5 + bajado * 8).toFixed(2) + 'deg'

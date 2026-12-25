@@ -130,6 +130,7 @@ html.con-ap .ranura.visto img{transform:none}
   .cierre{padding-block:60px 90px}
 }
 @media (max-width:599px){
-  .pareja{grid-template-columns:minmax(0,290px);justify-content:center;gap:70px}
+  .pareja{grid-template-columns:minmax(0,1fr);gap:70px}
   .pareja figure+figure{margin-top:0}
+  .pareja .movil{max-width:290px;margin-inline:auto}
 }

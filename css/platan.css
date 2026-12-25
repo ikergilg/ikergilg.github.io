@@ -140,9 +140,11 @@ html:not(.mueve) *{transition:none!important}
   .portada-w{grid-template-columns:1fr;gap:20px}
   .logo{width:64px;height:64px;border-radius:16px}
   .marca{gap:16px}
-  .escaparate{height:470px;margin:0 calc(var(--margen)*-1);--sep:104px}
-  .escaparate .centro{--a:196px}
-  .escaparate .lado{--a:164px}
+  /* El trío se mide con el ancho disponible (--t): los laterales acaban justo en el margen del texto.
+     js/proyecto.js no pasa de esa separación. */
+  .escaparate{--t:min(100vw - var(--margen)*2,440px);--sep:calc(var(--t)*.28);width:var(--t);height:calc(var(--t)*1.28);margin:0 auto}
+  .escaparate .centro{--a:calc(var(--t)*.54)}
+  .escaparate .lado{--a:calc(var(--t)*.44)}
   .recorrido-w{grid-template-columns:1fr;margin-top:10px}
   .fijo{display:none}
   .paso{min-height:0;padding:50px 0 20px}
